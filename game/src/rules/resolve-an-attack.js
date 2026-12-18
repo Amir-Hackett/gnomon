@@ -27,8 +27,9 @@ export function attack(duel, who, lane) {
   const side = duel.sides[who];
   const foe = duel.sides[foeWho];
   side.lanes[lane].attacked = true;
-  let total = strengthBreakdown(side, lane, 'attack', duel.skyIndex).total;
-  emit(duel, 'attack', { who, lane, uid: side.lanes[lane].uid, target: foe.lanes[lane] ? 'creature' : 'vigil' });
+  const strength = strengthBreakdown(side, lane, 'attack', duel.skyIndex);
+  let total = strength.total;
+  emit(duel, 'attack', { who, lane, uid: side.lanes[lane].uid, id: side.lanes[lane].id, parts: strength.parts, target: foe.lanes[lane] ? 'creature' : 'vigil' });
 
   const veil = springOnAttack(duel, foeWho, lane, total);
   if (veil.destroyAttacker) {

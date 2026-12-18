@@ -14,6 +14,7 @@ import { createCardSprites } from './feel/cards-slide-flip-and-snap.js';
 import { createDealer } from './feel/dealt-hand-with-weight.js';
 import './feel/win-lands-with-a-flourish.js';
 import { createSparks } from './feel/spark-particles.js';
+import { createStrikes } from './feel/strike-arc-burst-and-number.js';
 import { createFloatingWords } from './feel/floating-words.js';
 import { createDialSweep } from './feel/dial-turn-sweep.js';
 import { createShake } from './feel/screen-shake.js';
@@ -43,6 +44,7 @@ const feel = {
   sprites: createCardSprites({ onSnap: (sprite) => { if (sprite.target?.zone === 'lane' || sprite.target?.zone === 'veil') sound.play(CUES.snap); }, onFlip: () => sound.play(CUES.flip) }),
   dealer: createDealer(),
   sparks: createSparks(),
+  strikes: createStrikes(),
   words: createFloatingWords(),
   dial: createDialSweep(),
   shake: createShake(),

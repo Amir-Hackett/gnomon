@@ -7,11 +7,17 @@ import { CUES } from '../sound/sound-cues.js';
 import { MERIDIAN, VIGIL_AT, laneCentre, veilCentre } from '../view/table-layout.js';
 
 export function playDuelEvents(app, events) {
-  const { sprites, sparks, words, dial, shake } = app.feel;
+  const { sprites, sparks, words, dial, shake, strikes } = app.feel;
   let dealt = 0;
+  let striking = null;
   for (const event of events) {
     const foe = event.who === 'player' ? 'rival' : 'player';
     switch (event.type) {
+      case 'clash': {
+        const label = event.total > event.guard ? 'DESTROYED' : event.total < event.guard ? 'BLOCKED' : 'BOTH FALL';
+        strikes.start(laneCentre(event.who, event.lane), laneCentre(foe, event.lane), KINS[CARDS[event.id].kin].colour, label, event.who === 'player' ? '#ffe27a' : '#ff6b5e');
+        break;
+      }
       case 'draw':
         if (dealt++ < 1) app.sound.play(CUES.deal);
         break;
@@ -26,6 +32,7 @@ export function playDuelEvents(app, events) {
         const sprite = sprites.get(event.uid);
         const to = event.target === 'creature' ? laneCentre(foe, event.lane) : { x: VIGIL_AT[foe].x + 60, y: VIGIL_AT[foe].y };
         if (sprite) startLunge(sprite, to.x, to.y);
+        striking = event;
         app.sound.play(CUES.attack);
         break;
       }
@@ -38,7 +45,8 @@ export function playDuelEvents(app, events) {
       }
       case 'vigil': {
         const at = VIGIL_AT[event.who];
-        words.float(at.x, at.y - 70, `${event.change > 0 ? '+' : ''}${event.change}`, event.change > 0 ? '#4be08a' : '#ff4b3e', 44);
+        if (event.change < 0 && striking) strikes.start(laneCentre(striking.who, striking.lane), { x: at.x + 40, y: at.y - 20 }, KINS[CARDS[striking.id].kin].colour, `${event.change}`, '#ff4b3e');
+        else words.float(at.x, at.y - 70, `${event.change > 0 ? '+' : ''}${event.change}`, event.change > 0 ? '#4be08a' : '#ff4b3e', 44);
         if (event.change < 0) {
           app.flash[event.who] = 1;
           shake.kick(Math.min(14, 3 - event.change));

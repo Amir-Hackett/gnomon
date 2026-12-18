@@ -205,6 +205,7 @@ export function drawDuelScreen(ctx, app) {
   ctx.arc(MUTE_AT.x, MUTE_AT.y, 9, 0, Math.PI * 2);
   ctx.fill();
 
+  app.feel.strikes.draw(ctx);
   app.feel.sparks.draw(ctx);
   app.feel.words.draw(ctx);
   ctx.restore();

@@ -32,6 +32,7 @@ function enterDuel(app, duel) {
   app.ui.selected = null;
   app.feel.sprites.clear();
   app.feel.sparks.clear();
+  app.feel.strikes.clear();
   app.feel.words.clear();
   app.feel.dial.jump(duel.skyIndex);
   app.previewKey = '';
@@ -73,6 +74,7 @@ export function updateApp(app, dt) {
   const feel = app.feel;
   feel.dial.update(dt);
   feel.sparks.update(dt);
+  feel.strikes.update(dt);
   feel.words.update(dt);
   feel.shake.update(dt);
   feel.dealer.tick(dt);
