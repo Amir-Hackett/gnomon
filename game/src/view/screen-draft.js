@@ -2,7 +2,7 @@
 import { rivalAt } from '../rules/rival-ladder.js';
 import { drawRivalPortrait } from '../art/rival-portraits.js';
 import { CARD } from './table-layout.js';
-import { drawTableSplit } from './draw-table-split-by-day-and-night.js';
+import { drawTable } from './draw-table.js';
 import { drawCardFace } from './draw-card-face.js';
 import { drawButton } from './draw-buttons.js';
 import { drawText, roundRect } from './heavy-type.js';
@@ -18,7 +18,7 @@ export function draftCardCentre(index) {
 
 export function drawDraftScreen(ctx, app) {
   const journey = app.journey;
-  drawTableSplit(ctx, 0.5, app.time);
+  drawTable(ctx, 0.5, app.time, { x: 640, y: 220 }, 0);
   drawHookBanner(ctx, 1280, journey);
   const fallen = rivalAt(journey.rung);
   const next = rivalAt(journey.rung + 1);

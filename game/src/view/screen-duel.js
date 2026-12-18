@@ -7,9 +7,9 @@ import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { drawTrail } from '../feel/attack-lunge-with-trail.js';
 import { drawRivalPortrait, drawPlayerAstrolabe } from '../art/rival-portraits.js';
 import { STAGE } from './stage-scales-to-window.js';
-import { CARD, DECK_AT, DIAL, MERIDIAN, END_TURN, FORECAST_PANEL, HOURS_AT, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
+import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
-import { drawLaneWell, drawTableSplit } from './draw-table-split-by-day-and-night.js';
+import { drawLaneWell, drawTable } from './draw-table.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawForecastStrip } from './draw-forecast-strip.js';
 import { drawHookBanner } from './draw-hook-banner.js';
@@ -140,15 +140,12 @@ function drawIntentList(ctx, app) {
 function drawSidePanels(ctx, app) {
   const duel = app.duel;
   const { player, rival } = duel.sides;
-  drawRivalPortrait(ctx, duel.rival, 46, 106, 34);
-  drawText(ctx, duel.rival.name.toUpperCase(), 90, 100, { size: 18, weight: 900, colour: '#22180f', maxWidth: 200 });
-  drawText(ctx, duel.rival.teaches, 90, 120, { size: 13, weight: 800, colour: '#5a3d10', maxWidth: 210 });
+  drawRivalPortrait(ctx, duel.rival, 190, 110, 30);
   drawVigil(ctx, VIGIL_AT.rival.x, VIGIL_AT.rival.y, rival.vigil, rival.startVigil, app.flash.rival, 'RIVAL VIGIL');
-  drawHours(ctx, HOURS_AT.rival.x, HOURS_AT.rival.y, duel.turn === 'rival' ? rival.hours : Math.min(8, rival.maxHours + 1), duel.turn === 'rival' ? rival.maxHours : Math.min(8, rival.maxHours + 1));
+  drawHours(ctx, 150, 180, duel.turn === 'rival' ? rival.hours : Math.min(8, rival.maxHours + 1), duel.turn === 'rival' ? rival.maxHours : Math.min(8, rival.maxHours + 1));
   drawVigil(ctx, VIGIL_AT.player.x, VIGIL_AT.player.y, player.vigil, player.startVigil, app.flash.player, 'YOUR VIGIL');
-  drawHours(ctx, HOURS_AT.player.x, HOURS_AT.player.y, player.hours, player.maxHours);
-  drawPlayerAstrolabe(ctx, 46, 700, 30);
-  drawText(ctx, `DECK ${player.deck.length}`, 88, 706, { size: 16, weight: 900, colour: '#22180f' });
+  drawHours(ctx, 150, 700, player.hours, player.maxHours);
+  drawPlayerAstrolabe(ctx, 190, 750, 26);
 }
 
 export function drawDuelScreen(ctx, app) {
@@ -157,26 +154,26 @@ export function drawDuelScreen(ctx, app) {
   const shake = app.feel.shake.offset();
   ctx.save();
   ctx.translate(shake.x, shake.y);
-  drawTableSplit(ctx, app.feel.dial.nightAmount(), app.time);
+  drawTable(ctx, app.feel.dial.nightAmount(), app.time, DIAL);
 
   const options = optionsForSelected(app);
   for (const who of ['rival', 'player']) {
     for (let lane = 0; lane < 3; lane += 1) {
       const at = laneCentre(who, lane);
       const open = options.some((option) => option.who === who && option.lane === lane && option.kind !== 'veil');
-      drawLaneWell(ctx, at.x, at.y, CARD.w + 8, CARD.h + 8, LANE_X[lane] > MERIDIAN.x, open);
+      drawLaneWell(ctx, at.x, at.y, CARD.w + 8, CARD.h + 8, open);
       const veilAt = veilCentre(who, lane);
       const veilOpen = options.some((option) => option.kind === 'veil' && option.lane === lane && who === 'player');
-      drawLaneWell(ctx, veilAt.x, veilAt.y, VEIL.w + 6, VEIL.h + 6, VEIL_X[lane] > MERIDIAN.x, veilOpen);
+      drawLaneWell(ctx, veilAt.x, veilAt.y, VEIL.w + 6, VEIL.h + 6, veilOpen);
     }
   }
-  drawText(ctx, 'VEILS', VEIL_X[0], ROW_Y.rival + 30, { size: 13, weight: 900, align: 'center', colour: 'rgba(80,50,10,0.8)' });
+  drawText(ctx, 'VEILS', VEIL_X[0], ROW_Y.rival + 26, { size: 13, weight: 900, align: 'center', colour: 'rgba(255, 240, 200, 0.6)' });
 
   drawSidePanels(ctx, app);
   drawDeckPile(ctx, DECK_AT.rival, duel.sides.rival.deck.length);
   drawDeckPile(ctx, DECK_AT.player, duel.sides.player.deck.length);
   drawForecastStrip(ctx, SKY_STRIP, duel.skyIndex, duel.round);
-  drawSkyDial(ctx, DIAL.x, DIAL.y, DIAL.r, app.feel.dial.angle(), duel.skyIndex, 0);
+  drawSkyDial(ctx, DIAL.x, DIAL.y, DIAL.r, app.feel.dial.angle(), duel.skyIndex, duel.round);
   if (options.some((option) => option.who === null)) {
     ctx.save();
     ctx.strokeStyle = '#ffe27a';

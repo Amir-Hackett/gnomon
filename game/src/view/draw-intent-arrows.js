@@ -7,8 +7,8 @@ import { CARD, LANE_X, ROW_Y, VEIL_X } from './table-layout.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, measure, roundRect } from './heavy-type.js';
 
-const TAG_Y = [352, 412, 352];
-const TAG_NUDGE = [16, 0, 0];
+const TAG_Y = [330, 330, 330];
+const TAG_NUDGE = [0, 0, 0];
 
 function arrowPath(lane) {
   const x = LANE_X[lane];

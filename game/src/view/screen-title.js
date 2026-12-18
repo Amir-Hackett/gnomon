@@ -4,7 +4,7 @@ import { RIVALS } from '../rules/rival-ladder.js';
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';
 import { drawRivalPortrait } from '../art/rival-portraits.js';
 import { CARD } from './table-layout.js';
-import { drawTableSplit } from './draw-table-split-by-day-and-night.js';
+import { drawTable } from './draw-table.js';
 import { drawSkyDial, stepAngle } from './draw-sky-dial.js';
 import { drawCardFace } from './draw-card-face.js';
 import { drawButton } from './draw-buttons.js';
@@ -18,7 +18,7 @@ const SHOWCASE = ['ember-fox', 'tide-heron', 'gloam-stag', 'old-gnarl', 'umbral-
 export function drawTitleScreen(ctx, app) {
   const t = app.time;
   const step = Math.floor(t / 2.2) % 4;
-  drawTableSplit(ctx, step >= 2 ? 0.8 : 0.2, t);
+  drawTable(ctx, step >= 2 ? 0.8 : 0.2, t, { x: 640, y: 300 }, 0);
   // the hand rests between the steps' words, so no label hides under it
   const hand = stepAngle(step) - 0.42 + Math.sin(t * 1.3) * 0.04;
   drawSkyDial(ctx, 640, 300, 120, hand, step, 0);
@@ -41,12 +41,12 @@ export function drawTitleScreen(ctx, app) {
   });
 
   // the kins: colour and shape
-  drawText(ctx, 'FIVE KINS', 40, 176, { size: 20, weight: 900, colour: '#22180f' });
+  drawText(ctx, 'FIVE KINS', 40, 176, { size: 20, weight: 900, colour: '#ffffff' });
   KIN_ORDER.forEach((kinId, index) => {
     const y = 210 + index * 44;
     drawKinSigil(ctx, kinId, 56, y, 14);
-    drawText(ctx, KINS[kinId].name, 80, y + 7, { size: 20, weight: 900, colour: '#22180f' });
-    drawText(ctx, KINS[kinId].motto, 172, y + 7, { size: 18, weight: 800, colour: '#4a3008' });
+    drawText(ctx, KINS[kinId].name, 80, y + 7, { size: 20, weight: 900, colour: '#ffffff' });
+    drawText(ctx, KINS[kinId].motto, 172, y + 7, { size: 18, weight: 800, colour: PALETTE.brassLight });
   });
 
   // the ladder of rivals

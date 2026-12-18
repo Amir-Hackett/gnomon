@@ -12,8 +12,8 @@ function skyRow(ctx, step, x, y, w, h) {
   ctx.lineWidth = 2;
   ctx.strokeStyle = PALETTE.brassDark;
   ctx.stroke();
-  const cx = x + 16;
-  const cy = y + h / 2;
+  const cx = x + w / 2;
+  const cy = y + 13;
   ctx.fillStyle = night ? PALETTE.moon : PALETTE.sun;
   ctx.beginPath();
   ctx.arc(cx, cy, 8, 0, Math.PI * 2);
@@ -24,17 +24,18 @@ function skyRow(ctx, step, x, y, w, h) {
     ctx.arc(cx + 4, cy - 3, 6.5, 0, Math.PI * 2);
     ctx.fill();
   }
-  drawText(ctx, skyName(step), x + 30, cy + 1, { size: 18, weight: 900, baseline: 'middle', colour: night ? '#ffffff' : '#3a2606', maxWidth: w - 36 });
+  drawText(ctx, skyName(step), cx, y + h - 9, { size: 15, weight: 900, align: 'center', colour: night ? '#ffffff' : '#3a2606', maxWidth: w - 6 });
 }
 
-/** The round, then the next three skies as a column beside the dial (the dial itself shows now). */
-export function drawForecastStrip(ctx, box, skyIndex, round) {
+/** The next three skies in the side column, in a row under a heading (the dial itself shows now). */
+export function drawForecastStrip(ctx, box, skyIndex) {
   roundRect(ctx, box.x, box.y, box.w, box.h, 12);
-  ctx.fillStyle = 'rgba(34, 24, 15, 0.82)';
+  ctx.fillStyle = 'rgba(22, 14, 6, 0.86)';
   ctx.fill();
-  const x = box.x + 10;
-  drawText(ctx, `ROUND ${round}`, x, box.y + 24, { size: 18, weight: 900, colour: PALETTE.brassLight });
-  drawText(ctx, 'THE NEXT', x, box.y + 48, { size: 18, weight: 900, colour: '#ffffff' });
-  drawText(ctx, 'THREE SKIES', x, box.y + 68, { size: 18, weight: 900, colour: '#ffffff' });
-  forecastSky(skyIndex, 3).forEach((step, index) => skyRow(ctx, step, x, box.y + 78 + index * 35, box.w - 20, 31));
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = PALETTE.brass;
+  ctx.stroke();
+  drawText(ctx, 'THE NEXT THREE SKIES', box.x + 12, box.y + 26, { size: 18, weight: 900, colour: PALETTE.brassLight });
+  const w = (box.w - 24 - 8) / 3;
+  forecastSky(skyIndex, 3).forEach((step, index) => skyRow(ctx, step, box.x + 12 + index * (w + 4), box.y + 42, w, 44));
 }

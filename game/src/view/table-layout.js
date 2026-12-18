@@ -1,27 +1,29 @@
-// Where everything sits on the 1280 x 800 table. Rival above, player below, day and night meeting
-// on the meridian; the sky dial sits in the left column so attacks run down clear lanes.
+// Where everything sits on the 1280 x 800 table: the seats in the left corners with the great dial
+// between them, three lanes on the felt, the hands at top and bottom, a tidy column on the right.
 
-export const CARD = { w: 116, h: 162 };
-export const SMALL = { w: 48, h: 66 };
-export const VEIL = { w: 58, h: 80 };
+export const CARD = { w: 112, h: 157 };
+export const HAND = { w: 138, h: 193 };
+export const SMALL = { w: 50, h: 70 };
+export const VEIL = { w: 52, h: 73 };
 
-export const LANE_X = [430, 640, 850];
-export const ROW_Y = { rival: 213, player: 557 };
-export const VEIL_Y = { rival: 213, player: 557 };
-export const VEIL_X = LANE_X.map((x) => x - 98);
+export const LANE_X = [540, 730, 920];
+export const ROW_Y = { rival: 226, player: 462 };
+export const VEIL_Y = { rival: 226, player: 462 };
+export const VEIL_X = LANE_X.map((x) => x - 92);
 
-export const DIAL = { x: 110, y: 395, r: 74 };
-export const MERIDIAN = { x: 640, y: 385 };
+export const DIAL = { x: 192, y: 428, r: 132 };
+export const MERIDIAN = { x: 730, y: 344 };
 export const HEADER_H = 64;
 
-export const VIGIL_AT = { rival: { x: 104, y: 210 }, player: { x: 104, y: 560 } };
-export const HOURS_AT = { rival: { x: 182, y: 252 }, player: { x: 182, y: 602 } };
-export const SKY_STRIP = { x: 206, y: 304, w: 142, h: 184 };
-export const FORECAST_PANEL = { x: 968, y: 300, w: 296, h: 174 };
-export const END_TURN = { x: 1040, y: 520, w: 210, h: 64 };
-export const DECK_AT = { player: { x: 1200, y: 706 }, rival: { x: 1214, y: 112 } };
-export const MUTE_AT = { x: 1254, y: 784 };
-export const INTENT_LIST = { x: 968, y: 158, w: 296, h: 134 };
+export const SEATS = { rival: { x: 22, y: 78, w: 250, h: 150 }, player: { x: 22, y: 630, w: 250, h: 154 } };
+export const VIGIL_AT = { rival: { x: 70, y: 152 }, player: { x: 70, y: 706 } };
+export const SKY_STRIP = { x: 1004, y: 412, w: 260, h: 98 };
+export const FORECAST_PANEL = { x: 1004, y: 238, w: 260, h: 166 };
+export const END_TURN = { x: 1022, y: 526, w: 224, h: 62 };
+export const DECK_AT = { player: { x: 1206, y: 714 }, rival: { x: 958, y: 112 } };
+export const MUTE_AT = { x: 1250, y: 782 };
+export const INTENT_LIST = { x: 1004, y: 80, w: 260, h: 150 };
+export const HEADLINE = { x: 730, y: 572, w: 560, h: 46 };
 
 export function laneCentre(who, lane) {
   return { x: LANE_X[lane], y: ROW_Y[who] };
