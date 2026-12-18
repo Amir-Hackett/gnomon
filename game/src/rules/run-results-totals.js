@@ -1,4 +1,4 @@
-// The totals a journey keeps across its duels, shown as big tiles on the final screen.
+// A journey's running totals, shown as tiles on the results screen.
 
 export function emptyTotals() {
   return { duelsWon: 0, rounds: 0, damageDealt: 0, damageTaken: 0, woken: 0, destroyed: 0, veilsSprung: 0, skyTurns: 0, tricks: 0 };

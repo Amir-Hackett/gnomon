@@ -1,7 +1,5 @@
-// The rival plans its whole next turn at the start of yours and shows it: which creature it will
-// wake and where, which trick it will cast, where it will set a veil (never which one), and which
-// lanes will attack, each with a forecast. Then it does exactly that, so you can read it and answer
-// with a blocker, a veil, a trick or a turn of the sky.
+// The rival plans its whole next turn at the start of yours and shows it (wakes, trick, where a veil
+// goes, attacks with forecasts), then does exactly that: read it and answer.
 import { CARDS, hasKey } from './card-catalogue.js';
 import { forecastAttack, OUTCOME_BOTH, OUTCOME_DESTROYS, OUTCOME_VIGIL } from './attack-forecast-with-every-modifier.js';
 import { hoursForTurn } from './hours-to-summon.js';

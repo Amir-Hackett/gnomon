@@ -1,6 +1,5 @@
-// One art direction, held everywhere: an astronomer's brass and parchment by day against indigo
-// and starlight by night. The SUN gold and the MOON blue are the two strongest colours on the
-// table, and both read on either half.
+// One art direction: brass and parchment by day, indigo and starlight by night; SUN gold and MOON
+// blue are the strongest colours and read on either half.
 
 export const PALETTE = {
   ink: '#22180f',

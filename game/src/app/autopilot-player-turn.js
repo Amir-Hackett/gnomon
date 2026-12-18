@@ -1,6 +1,5 @@
-// A plain autopilot that plays one player turn with the real rules: block the rival's declared
-// attacks, set veils where it will strike, cast tricks that turn a fight, then attack wherever the
-// forecast does not fall. Scripted replays use it to reach a table; the play-tests use it to duel.
+// An autopilot player turn with the real rules: block declared attacks, veil threatened lanes, cast
+// tricks that turn fights, attack where the forecast does not fall. Used by replays and play-tests.
 import { CARDS } from '../rules/card-catalogue.js';
 import { forecastAttack, OUTCOME_FALLS, OUTCOME_BOTH } from '../rules/attack-forecast-with-every-modifier.js';
 import { strengthBreakdown } from '../rules/cards-that-combine.js';

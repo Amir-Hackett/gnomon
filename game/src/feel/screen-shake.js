@@ -1,4 +1,4 @@
-// A short shake of the whole table when vigil is struck hard.
+// A short shake of the table when vigil is struck hard.
 
 export function createShake() {
   let strength = 0;

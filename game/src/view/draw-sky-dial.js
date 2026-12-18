@@ -1,6 +1,4 @@
-// The great sky dial at the centre of the table: a brass ring with the four steps, the left half
-// sunlit and the right half night, and a gnomon hand that points at the sky now. The hand's angle
-// is passed in already eased, so a turn sweeps rather than jumps.
+// The sky dial: brass ring, four steps, sunlit left and night right, a gnomon hand at an eased angle.
 import { SKY_STEPS } from '../rules/sky-dial-turns-every-round.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText } from './heavy-type.js';

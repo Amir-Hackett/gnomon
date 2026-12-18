@@ -1,5 +1,4 @@
-// Hours: the resource that pays for every card. A side's hours refill at the start of its turn and
-// grow by one each turn it takes, up to a cap.
+// Hours pay for every card; they refill each turn and grow by one per turn, up to a cap.
 import { DUEL_RULES } from './starting-deck.js';
 
 export function hoursForTurn(turnNumber) {

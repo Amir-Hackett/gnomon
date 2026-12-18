@@ -1,6 +1,4 @@
-// Every sound is made in code with Web Audio: tones and filtered noise, shaped by envelopes. The
-// audio starts on the first click or key (browsers require it), can be muted with M, and nothing
-// in the game depends on hearing it.
+// Every sound made in code with Web Audio. Starts on the first input; M mutes; nothing needs it.
 
 export function createSound() {
   let context = null;

@@ -1,5 +1,4 @@
-// Four-legged creatures as bold silhouettes, built from one body plan and a few features: ears,
-// horns, antlers, tusks, a tail. Drawn into a 100 x 100 box, filled in one colour.
+// Four-legged silhouettes from one body plan plus ears, horns, antlers, tusks, tail. 100 x 100 box.
 
 function ellipse(ctx, x, y, rx, ry, rot = 0) {
   ctx.moveTo(x + rx * Math.cos(rot), y + rx * Math.sin(rot));

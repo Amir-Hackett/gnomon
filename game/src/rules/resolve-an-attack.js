@@ -1,5 +1,5 @@
-// One creature attacks straight down its lane. A veil there may spring first. Against a defender
-// the stronger survives (a tie takes both); into an empty lane the full strength hits the vigil.
+// An attack down one lane: a veil may spring, the stronger survives (ties take both), an empty lane
+// lets the full strength hit vigil.
 import { CARDS } from './card-catalogue.js';
 import { strengthBreakdown } from './cards-that-combine.js';
 import { emit, otherSide } from './duel-state.js';

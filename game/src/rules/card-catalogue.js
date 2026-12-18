@@ -1,10 +1,5 @@
-// Every card in the game. Creatures carry a SUN value (day) and a MOON value (night), a cost in
-// hours, a kin and the body their silhouette is drawn from. Tricks are cast face-up; veils are set
-// face-down and spring when their condition is met.
-//
-// Keywords: GUARD (+2 when defending), TWILIGHT (+2 for good when woken at dawn or dusk),
-// FADE (wakes over one of your own creatures, which fades), SKYLESS (always fights with its
-// higher value: the sky does not touch it).
+// Every card. Creatures: cost in hours, SUN (day), MOON (night), kin, body. Keywords: GUARD +2
+// defending; TWILIGHT +2 if woken at dawn/dusk; FADE wakes over your own; SKYLESS uses its higher value.
 
 function creature(id, name, kin, cost, sun, moon, body, keys = []) {
   return { id, name, kin, type: 'creature', cost, sun, moon, body, keys };

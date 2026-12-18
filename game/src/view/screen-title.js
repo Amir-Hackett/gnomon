@@ -1,5 +1,4 @@
-// The title screen: the name over a great turning dial, the hook in one line, a fan of cards from
-// each kin with their SUN and MOON, the ladder of rivals, and the button that starts the journey.
+// The title doubles as a catalogue: name, dial, hook, a fan of real cards, kins, rivals, totals.
 import { KINS, KIN_ORDER } from '../rules/kins-colour-and-shape.js';
 import { RIVALS } from '../rules/rival-ladder.js';
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';

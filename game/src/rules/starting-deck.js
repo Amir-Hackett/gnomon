@@ -1,5 +1,4 @@
-// The twenty cards every journey starts with: a little of each of the four sky kins, two tricks
-// and two veils. The great FADE creatures only come from the choices between duels.
+// The twenty starting cards and the duel's numbers. FADE creatures come only from drafts.
 
 export const STARTING_DECK = [
   'ember-fox', 'ember-fox', 'kiln-boar', 'sunhorn-ram', 'pyre-hawk',

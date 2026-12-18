@@ -1,5 +1,4 @@
-// Text helpers: heavy, high-contrast type with an optional outline so numbers read on both the
-// parchment and the night halves of the table.
+// Heavy, high-contrast type with an optional outline, readable on parchment and on night.
 import { FONT_HEAVY, FONT_SERIF } from './palette-brass-parchment-indigo.js';
 
 export function setFont(ctx, size, weight = 800, serif = false) {

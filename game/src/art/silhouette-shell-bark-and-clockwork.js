@@ -1,5 +1,4 @@
-// Armoured, rooted and built creatures as bold silhouettes: crab, tortoise, the walking tree,
-// and the Stillwright's clockwork sentinel and colossus. 100 x 100 box.
+// Crab, tortoise, walking tree and the clockwork Cogs as silhouettes. 100 x 100 box.
 
 function crab(ctx, colour, accent) {
   ctx.fillStyle = colour;

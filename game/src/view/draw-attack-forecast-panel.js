@@ -1,5 +1,4 @@
-// The forecast panel: one attack in numbers and why, each modifier on its own chip, then the
-// result. "7 MOON +2 BOND -1 CURSE = 8 vs 6 GUARD: DESTROYS".
+// The forecast panel: each modifier on its own chip, then the result.
 import { OUTCOME_BOTH, OUTCOME_DESTROYS, OUTCOME_FALLS } from '../rules/attack-forecast-with-every-modifier.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, measure, roundRect } from './heavy-type.js';

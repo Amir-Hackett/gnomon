@@ -1,6 +1,4 @@
-// From the duel's state to a place for every card on the table: the player's hand fanned along the
-// bottom, the rival's backs along the top, creatures in their lanes, veils face-down in their slots.
-// The sprites ease toward these places, so the rules never move a card by hand.
+// A place for every card, from the duel's state; sprites ease toward these, so rules never move cards.
 import { CARDS } from '../rules/card-catalogue.js';
 import { faceValues, hasBond } from '../rules/cards-that-combine.js';
 import { canAttack } from '../rules/resolve-an-attack.js';

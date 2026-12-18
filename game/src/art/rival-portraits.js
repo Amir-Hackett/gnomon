@@ -1,5 +1,4 @@
-// Each rival's portrait: a hooded figure in its colour, holding its sign (a lamp, a wave, moth
-// wings, a gear). The player is drawn as a brass astrolabe.
+// Rival portraits (hooded figure and sign) and the player's brass astrolabe.
 
 function hood(ctx, x, y, r, colour) {
   ctx.fillStyle = colour;

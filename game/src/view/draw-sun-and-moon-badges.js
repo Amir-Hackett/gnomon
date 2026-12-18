@@ -1,5 +1,4 @@
-// The two numbers on every creature: a gold SUN badge with rays and a blue MOON badge with a
-// crescent notch. The one the sky is using right now is drawn large and lit; the other smaller.
+// SUN (gold, rays) and MOON (blue, crescent) badges; the one the sky uses now is large and lit.
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 
 function rays(ctx, x, y, r) {

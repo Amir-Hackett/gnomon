@@ -1,6 +1,5 @@
-// The order of play. A round is the player's turn then the rival's, under one sky; when the round
-// ends the dial turns one step. At the start of each turn a side refills its hours, wakes its
-// drowsy creatures and draws; at the start of the player's turn the rival shows its intent.
+// The order of play: the player's turn, then the rival's, under one sky; then the dial turns.
+// Each turn starts with hours refilled, creatures awake and a draw.
 import { DUEL_RULES } from './starting-deck.js';
 import { emit } from './duel-state.js';
 import { drawCard } from './draw-a-card.js';

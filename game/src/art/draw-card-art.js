@@ -1,5 +1,4 @@
-// Picks the right drawing for a card's art box: a creature silhouette by its body, or a trick or
-// veil emblem, scaled from its 100 x 100 design box into the card.
+// A card's art: silhouette by body, or an emblem, scaled from a 100 x 100 design box.
 import { CARDS } from '../rules/card-catalogue.js';
 import { drawFourLegged, FOUR_LEGGED_BODIES } from './silhouette-four-legged.js';
 import { drawWinged, WINGED_BODIES } from './silhouette-winged.js';

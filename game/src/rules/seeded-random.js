@@ -1,5 +1,4 @@
-// A seeded random number generator (mulberry32 mixing), so the same seed deals the same duel and
-// a scripted replay always reaches the same table.
+// Seeded random numbers (mulberry32), so a seed and a replay always reach the same table.
 
 export function createSeededRandom(seed) {
   let state = seed >>> 0;

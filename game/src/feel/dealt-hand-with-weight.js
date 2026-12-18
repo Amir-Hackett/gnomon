@@ -1,6 +1,5 @@
-// Cards dealt with weight: a card new to a hand starts face-down on its deck and, one after another,
-// arcs over to its place, flipping face-up on the way for the player (staying a back for the rival).
-// Anything else new to the table (a token springing from a veil) pops in where it stands.
+// Cards dealt with weight: new hand cards arc from the deck one after another, flipping for the
+// player; other new cards (a veil's token) pop in where they stand.
 import { DECK_AT } from '../view/table-layout.js';
 
 const DEAL_GAP = 0.12;

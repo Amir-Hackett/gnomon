@@ -1,5 +1,4 @@
-// A card's back, centred on the origin: night indigo with a brass sky-dial emblem. A veil's back
-// also shows its kin sigil, the one thing the other side may know about it.
+// A card back: indigo with a brass dial; a veil's back also shows its kin sigil.
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { roundRect } from './heavy-type.js';

@@ -1,5 +1,4 @@
-// The game's sound cues, each a short recipe of tones and noise: a deal, a flip, a snap into a
-// lane, an attack, a strike, the dial's turn, a veil springing, a win sting and a loss.
+// Sound cues as short recipes of tones and noise: deal, flip, snap, attack, strike, dial, veil, win, loss.
 
 export const CUES = {
   deal: ({ hiss }) => hiss({ length: 0.08, volume: 0.25, from: 3200, to: 1800, q: 2 }),

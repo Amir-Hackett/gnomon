@@ -1,5 +1,4 @@
-// A journey: the player's deck climbs the ladder of rivals, one duel each. A won duel leads to a
-// choice of a new card; a lost one ends the run; beating the last rival wins it.
+// A journey up the ladder of rivals: a win earns a new card, a loss ends the run.
 import { RIVALS, rivalAt } from './rival-ladder.js';
 import { STARTING_DECK } from './starting-deck.js';
 import { createDuel } from './duel-state.js';

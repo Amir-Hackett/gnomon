@@ -1,5 +1,4 @@
-// Between duels the player chooses one of three new cards for their deck. The offer leans toward
-// the great FADE creatures and the tricks the starting deck lacks.
+// Between duels: choose one of three new cards, always including a great FADE creature.
 import { CARDS, PLAYABLE_CARD_IDS } from './card-catalogue.js';
 import { createSeededRandom, shuffleInPlace } from './seeded-random.js';
 

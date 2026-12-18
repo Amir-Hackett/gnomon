@@ -1,4 +1,4 @@
-// Long and deep creatures as bold silhouettes: eel, wyrm, drake and the great whale. 100 x 100 box.
+// Eel, wyrm, drake and the great deepmaw as silhouettes. 100 x 100 box.
 
 function coil(ctx, points, thickness) {
   // A tapering body along a list of points, as a ribbon of circles.

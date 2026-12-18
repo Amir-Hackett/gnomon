@@ -1,5 +1,4 @@
-// The sky dial: four steps, one per round. Dawn and noon are day (creatures fight with SUN),
-// dusk and midnight are night (creatures fight with MOON). Dawn and dusk are "the turn".
+// The sky dial, one step per round: dawn and noon fight with SUN, dusk and midnight with MOON.
 
 export const SKY_STEPS = ['DAWN', 'NOON', 'DUSK', 'MIDNIGHT'];
 

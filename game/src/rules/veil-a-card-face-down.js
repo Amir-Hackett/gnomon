@@ -1,4 +1,4 @@
-// Setting a veil: a veil card goes face-down into the empty slot behind one of your lanes.
+// Setting a veil face-down into the empty slot behind one of your lanes.
 import { CARDS } from './card-catalogue.js';
 import { emit } from './duel-state.js';
 import { canAfford, spendHours } from './hours-to-summon.js';

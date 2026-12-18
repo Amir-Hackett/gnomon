@@ -1,5 +1,4 @@
-// The five kins. Each has its own colour and its own sigil shape, so a cost gem or a veil's back
-// tells its kin by colour and shape together, never by text alone.
+// The five kins, told apart by colour and sigil shape together, never by text alone.
 
 export const KINS = {
   cinder: { id: 'cinder', name: 'CINDER', colour: '#e4572e', deep: '#8f2a10', shape: 'triangle', motto: 'strong by day' },

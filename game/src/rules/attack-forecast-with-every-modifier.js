@@ -1,6 +1,5 @@
-// The forecast of one attack, in numbers and why, before it happens:
-// "7 MOON +2 BOND -1 CURSE = 8 vs 6 GUARD: DESTROYS". The player sees it on hover and on every
-// arrow of the rival's intent. A veil set in the defending lane shows as "VEIL?": its face stays hidden.
+// One attack forecast before it happens: "7 MOON +2 BOND -1 CURSE = 8 vs 6 GUARD: DESTROYS".
+// A veil in the defending lane shows as "VEIL?".
 import { describeParts, strengthBreakdown } from './cards-that-combine.js';
 import { otherSide } from './duel-state.js';
 

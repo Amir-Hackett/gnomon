@@ -1,5 +1,4 @@
-// Turning the dial one step: at the start of every round, or early with Hasten the Sky. Reaching
-// dawn or dusk springs the veils that wait for it.
+// Turning the dial one step (each round, or early with Hasten the Sky); dawn and dusk spring veils.
 import { emit } from './duel-state.js';
 import { skyName } from './sky-dial-turns-every-round.js';
 import { springOnSky } from './veils-spring-when-triggered.js';

@@ -1,6 +1,5 @@
-// A card's face, drawn centred on the origin: kin-coloured banner and frame, the cost gem in the
-// kin's shape, the creature's silhouette, and the big SUN and MOON badges (or a trick or veil's
-// emblem and words). Faces stay bright on both halves of the table.
+// A card face centred on the origin: kin frame, cost gem, silhouette, SUN and MOON badges (or emblem
+// and words). Bright on both halves of the table.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';

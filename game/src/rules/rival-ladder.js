@@ -1,5 +1,4 @@
-// The ladder of rivals, weakest first. Each has its own deck, vigil, colours, sigil and habits; the
-// last one breaks the rule the player has come to trust: its Cog creatures ignore the sky.
+// The ladder of rivals, weakest first; the last breaks the rule you trust: its Cogs ignore the sky.
 
 function deck(counts) {
   const ids = [];

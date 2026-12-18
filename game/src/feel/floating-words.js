@@ -1,4 +1,4 @@
-// Words and numbers that rise off the table and fade: "-7", "+3 SUN", "MIRROR POOL!".
+// Words that rise off the table and fade: "-7", "+3 SUN", "MIRROR POOL!".
 import { drawText } from '../view/heavy-type.js';
 
 export function createFloatingWords() {

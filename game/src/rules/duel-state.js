@@ -1,5 +1,4 @@
-// The state of one duel and the small helpers every rule shares: whose side is whose, making a
-// card instance, emitting an event the view animates and plays a sound for.
+// One duel's state and shared helpers: sides, card instances, events for the view and sound.
 import { DUEL_RULES } from './starting-deck.js';
 import { createSeededRandom, shuffleInPlace } from './seeded-random.js';
 

@@ -1,4 +1,4 @@
-// Brass buttons with heavy labels; each one registers itself as a pointer target while drawn.
+// Brass buttons with heavy labels; each registers as a pointer target while drawn.
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, roundRect } from './heavy-type.js';
 

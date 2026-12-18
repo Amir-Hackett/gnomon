@@ -1,6 +1,5 @@
-// Veils: cards set face-down in the slot behind a lane. The rival sees that something is set and
-// its kin colour, never what it is. Each springs once, when its condition is met: an attack into
-// its lane, the sky reaching dusk or dawn, or the rival waking a creature in its lane.
+// Veils: face-down cards behind a lane. Each springs once: on an attack into its lane, at dawn or
+// dusk, or when the other side wakes a creature there.
 import { CARDS } from './card-catalogue.js';
 import { emit, makeCard, makeCreature, otherSide } from './duel-state.js';
 

@@ -1,5 +1,4 @@
-// An attack: the card lunges at its target and springs back, leaving a motion trail of fading
-// ghosts behind it.
+// An attack lunges at its target and springs back, trailing fading ghosts.
 
 const LUNGE_SECONDS = 0.5;
 const TRAIL_LENGTH = 7;

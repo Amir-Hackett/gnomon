@@ -1,6 +1,5 @@
-// Waking a creature: paying its hours and setting it into a lane. A FADE creature (the greatest
-// ones) wakes over one of your own creatures, which fades away. Woken at dawn or dusk, a TWILIGHT
-// creature keeps +2 for good. A new creature is drowsy: it attacks from your next turn.
+// Waking a creature into a lane for its hours. FADE wakes over one of your own; TWILIGHT woken at
+// dawn or dusk keeps +2; a new creature is drowsy until your next turn.
 import { CARDS, hasKey } from './card-catalogue.js';
 import { emit, makeCreature } from './duel-state.js';
 import { canAfford, spendHours } from './hours-to-summon.js';

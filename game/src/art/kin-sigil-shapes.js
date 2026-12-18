@@ -1,5 +1,4 @@
-// Each kin's sigil shape: triangle, circle, diamond, square, hexagon. Cost gems and veil backs
-// use it, so a kin reads by shape as well as colour.
+// Kin sigils (triangle, circle, diamond, square, hexagon) for cost gems and veil backs.
 import { KINS } from '../rules/kins-colour-and-shape.js';
 
 export function traceKinShape(ctx, shape, x, y, r) {

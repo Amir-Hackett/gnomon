@@ -1,4 +1,4 @@
-// Serves game/ on http://127.0.0.1:8080 (or --port N) for local play: Node 22, standard library only.
+// Serves game/ on http://127.0.0.1:8080 (or --port N) for local play: `node serve.ts`, no packages.
 // Only files inside game/ are served; anything else is a 404.
 import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';

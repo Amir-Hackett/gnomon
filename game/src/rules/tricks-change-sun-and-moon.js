@@ -1,5 +1,4 @@
-// Tricks: cards cast face-up from the hand that change a creature's SUN or MOON, swap them, curse a
-// rival creature, or turn the sky early.
+// Tricks, cast face-up: raise SUN or MOON, swap them, curse, or turn the sky early.
 import { CARDS } from './card-catalogue.js';
 import { emit, otherSide } from './duel-state.js';
 import { canAfford, spendHours } from './hours-to-summon.js';

@@ -1,4 +1,4 @@
-// Sparks and shards: bursts where a creature falls, where a veil springs, where vigil is struck.
+// Sparks and shards where a creature falls, a veil springs or vigil is struck.
 
 export function createSparks() {
   const sparks = [];

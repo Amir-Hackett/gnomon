@@ -1,5 +1,4 @@
-// The table is a fixed 1280 x 800 stage, scaled to fit any window and centred. Pointer positions
-// are mapped back into stage coordinates.
+// A fixed 1280 x 800 stage, scaled and centred in any window; pointers map back to stage space.
 
 export const STAGE = { width: 1280, height: 800 };
 

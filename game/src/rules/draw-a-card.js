@@ -1,5 +1,4 @@
-// Drawing: the top card of the deck into the hand. An empty deck costs vigil instead ("the dark
-// gnaws"); a full hand burns the card drawn.
+// Drawing the top card. An empty deck costs vigil ("the dark gnaws"); a full hand burns the draw.
 import { DUEL_RULES } from './starting-deck.js';
 import { emit } from './duel-state.js';
 

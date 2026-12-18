@@ -1,7 +1,5 @@
-// The player's hands on the table. Pick a card from the hand, then a lane: a creature wakes there,
-// a veil is set behind it, a trick lands on the creature you point at. Click a ready creature of
-// yours to attack down its lane. Keys do the same: 1-8 pick a card, Q W E your lanes, A S D the
-// rival's lanes, Space ends the turn, Esc lets go.
+// Pick a card, then a lane (wake, veil or trick); click a ready creature to attack. Keys: 1-8 cards,
+// Q W E your lanes, A S D the rival's, Space ends the turn, Esc lets go.
 import { CARDS } from '../rules/card-catalogue.js';
 import { wakeCreature, wakeLanes } from '../rules/wake-a-creature.js';
 import { setVeil, veilSlots } from '../rules/veil-a-card-face-down.js';

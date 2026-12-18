@@ -1,5 +1,4 @@
-// The forecast strip: the sky now and the next three steps, each a tile with a sun or a moon, so a
-// player can plan for the turn a card peaks.
+// The sky now and the next three, so a player can plan for the turn a card peaks.
 import { forecastSky, isNight, skyName } from '../rules/sky-dial-turns-every-round.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, roundRect } from './heavy-type.js';

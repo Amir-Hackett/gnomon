@@ -1,5 +1,4 @@
-// The dial's hand sweeps clockwise to the new step with a little overshoot, and the table's light
-// eases from day to night (or back) as it goes.
+// The dial's hand sweeps to the new step with a little overshoot; the light eases with it.
 import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { stepAngle } from '../view/draw-sky-dial.js';
 

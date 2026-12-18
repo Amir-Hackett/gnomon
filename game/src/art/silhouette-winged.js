@@ -1,4 +1,4 @@
-// Winged creatures as bold silhouettes: hawk, heron, owl, raven, moth and bat. 100 x 100 box.
+// Hawk, heron, owl, raven, moth and bat as silhouettes. 100 x 100 box.
 
 function wing(ctx, rootX, rootY, tipX, tipY, spread, feathers) {
   ctx.moveTo(rootX, rootY);

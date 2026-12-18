@@ -1,6 +1,5 @@
-// Every card on the table is a sprite that eases toward where the rules say it belongs: it slides
-// there, lifts as it travels (with a deeper shadow), flips when its face should change, and snaps
-// into place with a small bump when it lands. A card that leaves the table shrinks and fades out.
+// Card sprites ease to where the rules put them: slide, lift with a deeper shadow, flip, snap with
+// a bump on landing; a card leaving the table shrinks and fades.
 import { lungeOffset, stepLunge } from './attack-lunge-with-trail.js';
 
 const SLIDE_RATE = 10;

@@ -1,6 +1,5 @@
-// The journey from screen to screen: title, a duel, the card choice after a win, and the results
-// at the end. Each frame it drains the rules' events into feel, paces the rival, and keeps the
-// rival's intent preview fresh.
+// Screen to screen: title, duel, card choice, results. Each frame drains events into feel, paces
+// the rival and refreshes its intent preview.
 import { beginNextDuel, closeDuel, createJourney, takeDraftPick } from '../rules/journey-ladder-of-rivals.js';
 import { draftOffer } from '../rules/choose-a-new-card-between-duels.js';
 import { previewIntent } from '../rules/opponent-you-can-read-and-counter.js';

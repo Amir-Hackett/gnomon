@@ -1,6 +1,6 @@
 // Hands in Gnomon: copies game/ and screenshots/ from this repository to /output (or to
 // MAKEFUN_OUTPUT_DIR outside the grader) and writes /output/dossier.json with the kit's
-// buildDossier. Node 22, standard library only. Run twice, it writes the same bytes twice.
+// buildDossier. Node 22.18 or later (runs .ts directly), standard library only. Deterministic.
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

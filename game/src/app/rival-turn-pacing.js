@@ -1,5 +1,4 @@
-// The rival's turn, played one declared action at a time with a beat between each, so every wake,
-// veil and attack can be seen landing.
+// The rival's turn, one declared action per beat, so each can be seen landing.
 import { endPlayerTurn, finishRivalTurn, performRivalAction } from '../rules/round-and-turn-flow.js';
 
 const BEAT = 0.8;

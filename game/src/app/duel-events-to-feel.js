@@ -1,6 +1,5 @@
-// What the rules report, turned into what the player feels: a lunge and a whoosh for an attack,
-// shards and a crack for a fallen creature, a shake and a red number for struck vigil, a flip and
-// a chime for a veil springing, the dial's bell when the sky turns.
+// Rules events turned into feel: lunge and whoosh, shards and crack, shake and red numbers, a flip
+// and chime for veils, a bell when the sky turns.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
 import { skyName } from '../rules/sky-dial-turns-every-round.js';

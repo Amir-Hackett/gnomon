@@ -1,5 +1,4 @@
-// Emblems for the tricks and veils (lens, wash, swap, hex, hastened dial, mirror, snare, ambush,
-// bell, ward), drawn in a 100 x 100 box.
+// Trick and veil emblems in a 100 x 100 box.
 
 function sunburst(ctx, x, y, r, rays) {
   for (let ray = 0; ray < rays; ray += 1) {

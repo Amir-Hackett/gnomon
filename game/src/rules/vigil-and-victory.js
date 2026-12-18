@@ -1,5 +1,4 @@
-// Vigil is each duellist's life. The duel ends the moment a vigil falls to zero; past the round
-// limit the higher vigil wins, so no duel can run forever.
+// Vigil is life: zero loses; past the round limit the higher vigil wins.
 import { DUEL_RULES } from './starting-deck.js';
 import { emit } from './duel-state.js';
 

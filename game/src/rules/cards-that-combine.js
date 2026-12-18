@@ -1,6 +1,4 @@
-// How strong a creature is right now, and every reason why. The sky picks SUN or MOON; BOND,
-// tricks, TWILIGHT, GUARD and CURSE add or take away. The breakdown is what the attack forecast
-// and the rival's intent print: "7 MOON +2 BOND -1 CURSE = 8".
+// How strong a creature is right now, and every reason why: "7 MOON +2 BOND -1 CURSE = 8".
 import { CARDS, hasKey } from './card-catalogue.js';
 import { isNight } from './sky-dial-turns-every-round.js';
 import { DUEL_RULES } from './starting-deck.js';
@@ -23,10 +21,7 @@ export function hasBond(lanes, lane) {
   return false;
 }
 
-/**
- * The strength of the creature in `lane` of `side` as a list of labelled parts and their total.
- * `role` is 'attack', 'defend' or 'idle'; `skyIndex` lets a forecast look at a sky still to come.
- */
+/** Labelled parts and total for `lane` of `side`; `role` attack/defend/idle; `skyIndex` may be a future sky. */
 export function strengthBreakdown(side, lane, role, skyIndex) {
   const creature = side.lanes[lane];
   const def = CARDS[creature.id];
