@@ -23,7 +23,7 @@ export const END_TURN = { x: 1022, y: 526, w: 224, h: 62 };
 export const DECK_AT = { player: { x: 1206, y: 714 }, rival: { x: 958, y: 112 } };
 export const MUTE_AT = { x: 1250, y: 782 };
 export const INTENT_LIST = { x: 1004, y: 80, w: 260, h: 150 };
-export const HEADLINE = { x: 730, y: 578, w: 540, h: 44 };
+export const HEADLINE = { x: 752, y: 560, w: 496, h: 40 };
 
 export function laneCentre(who, lane) {
   return { x: LANE_X[lane], y: ROW_Y[who] };

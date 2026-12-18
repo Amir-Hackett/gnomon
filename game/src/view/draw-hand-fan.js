@@ -10,7 +10,7 @@ export function handSlot(index, count, lift = 0) {
   const offset = index - (count - 1) / 2;
   return {
     x: MERIDIAN.x + offset * spacing,
-    y: 718 + offset * offset * 5 - [0, 22, 62][lift],
+    y: 700 + offset * offset * 5 - [0, 20, 60][lift],
     rot: lift === 2 ? 0 : offset * 0.075,
   };
 }

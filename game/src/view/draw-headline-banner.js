@@ -43,7 +43,7 @@ export function drawHeadlineBanner(ctx, headline) {
   ctx.stroke();
   if (number) {
     ctx.beginPath();
-    ctx.roundRect(x + 8, y - 6, medal, HEADLINE.h + 12, 12);
+    ctx.roundRect(x + 8, y - 3, medal, HEADLINE.h + 6, 11);
     ctx.fillStyle = tone.medal;
     ctx.fill();
     ctx.lineWidth = 3;
