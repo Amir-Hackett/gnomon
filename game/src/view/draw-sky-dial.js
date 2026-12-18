@@ -108,6 +108,6 @@ export function drawSkyDial(ctx, x, y, r, handAngle, skyIndex, round) {
   ctx.stroke();
 
   // round counter on the ring
-  drawText(ctx, `ROUND ${round}`, x, y + r + 34, { size: 16, weight: 900, align: 'center', colour: '#fff', outline: '#1b130b', outlineWidth: 5 });
+  if (round) drawText(ctx, `ROUND ${round}`, x, y + r + 34, { size: 18, weight: 900, align: 'center', colour: '#fff', outline: '#1b130b', outlineWidth: 5 });
   ctx.restore();
 }
