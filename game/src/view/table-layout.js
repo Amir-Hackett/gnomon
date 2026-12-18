@@ -1,7 +1,7 @@
 // Where everything sits on the 1280 x 800 table. Rival above, player below, day and night meeting
 // on the meridian; the sky dial sits in the left column so attacks run down clear lanes.
 
-export const CARD = { w: 116, h: 158 };
+export const CARD = { w: 116, h: 162 };
 export const SMALL = { w: 48, h: 66 };
 export const VEIL = { w: 58, h: 80 };
 
