@@ -4,7 +4,9 @@ import { drawText } from '../view/heavy-type.js';
 export function createFloatingWords() {
   const words = [];
 
+  // one floating word at a time: a new one replaces the last
   function float(x, y, text, colour, size = 30) {
+    words.length = 0;
     words.push({ x, y, text, colour, size, age: 0, life: 1.4 });
   }
 

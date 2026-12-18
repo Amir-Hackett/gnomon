@@ -31,7 +31,7 @@ export function drawAttackForecastPanel(ctx, box, forecast, heading) {
   ctx.lineWidth = 3;
   ctx.strokeStyle = PALETTE.brass;
   ctx.stroke();
-  drawText(ctx, heading, box.x + 12, box.y + 26, { size: 18, weight: 900, colour: PALETTE.brassLight });
+  drawText(ctx, heading, box.x + 12, box.y + 26, { size: 18, weight: 900, colour: PALETTE.brassLight, maxWidth: box.w - 24 });
   if (!forecast) {
     drawText(ctx, 'Point at a creature', box.x + 12, box.y + 62, { size: 18, weight: 800, colour: '#d8d4ea' });
     drawText(ctx, 'to see its attack.', box.x + 12, box.y + 86, { size: 18, weight: 800, colour: '#d8d4ea' });

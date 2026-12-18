@@ -10,6 +10,8 @@ import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUT
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTable } from './draw-table.js';
 import { drawRivalHandCount } from './draw-hand-fan.js';
+import { drawHeadlineBanner } from './draw-headline-banner.js';
+import { chooseHeadline } from '../app/headline-for-each-moment.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawForecastStrip } from './draw-forecast-strip.js';
 import { drawHookBanner } from './draw-hook-banner.js';
@@ -90,13 +92,13 @@ function drawBondChains(ctx, duel) {
       ctx.stroke();
       ctx.restore();
       const mid = (x0 + x1) / 2;
-      roundRect(ctx, mid - 38, y - 15, 76, 30, 8);
+      roundRect(ctx, mid - 34, y - 13, 68, 26, 8);
       ctx.fillStyle = '#5fe08f';
       ctx.fill();
       ctx.lineWidth = 3;
       ctx.strokeStyle = '#0d3a1c';
       ctx.stroke();
-      drawText(ctx, '+2 BOND', mid, y + 1, { size: 16, weight: 900, align: 'center', baseline: 'middle', colour: '#0d3a1c' });
+      drawText(ctx, '+2 BOND', mid, y + 1, { size: 14, weight: 900, align: 'center', baseline: 'middle', colour: '#0d3a1c' });
     }
   }
 }
@@ -183,6 +185,7 @@ export function drawDuelScreen(ctx, app) {
   }
 
   drawPlannedMoves(ctx, duel.turn === 'player' ? app.previews : [], app.time);
+  if (duel.winner === null) drawHeadlineBanner(ctx, chooseHeadline(app));
   for (const sprite of app.feel.sprites.ordered()) drawSprite(ctx, app, sprite);
   drawRivalHandCount(ctx, duel.sides.rival.hand.length);
   drawBondChains(ctx, duel);
@@ -195,12 +198,6 @@ export function drawDuelScreen(ctx, app) {
 
   const yourTurn = duel.turn === 'player' && !app.rivalQueue && duel.winner === null;
   drawButton(ctx, END_TURN, yourTurn ? 'END TURN' : 'RIVAL ACTS', { enabled: yourTurn, hot: yourTurn && duel.sides.player.hours === 0 });
-  let hint = yourTurn ? 'Pick a card, then a lane' : '';
-  if (app.ui.selected !== null && yourTurn) {
-    const card = duel.sides.player.hand[app.ui.selected];
-    hint = !card ? '' : options.length ? (CARDS[card.id].type === 'creature' ? 'Choose a lane to wake it' : CARDS[card.id].type === 'veil' ? 'Choose a veil slot' : 'Choose its target') : `Not enough hours (${CARDS[card.id].cost})`;
-  }
-  if (hint) drawText(ctx, hint, END_TURN.x + END_TURN.w / 2, END_TURN.y + END_TURN.h + 24, { size: 18, weight: 900, align: 'center', colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
 
   drawText(ctx, app.sound.isMuted() ? 'M: SOUND OFF' : 'M: SOUND ON', MUTE_AT.x - 16, MUTE_AT.y + 5, { size: 13, weight: 900, align: 'right', colour: '#c9d6ff' });
   ctx.fillStyle = app.sound.isMuted() ? '#5d5546' : '#f0cf7a';

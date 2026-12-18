@@ -2,10 +2,9 @@
 // and chime for veils, a bell when the sky turns.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
-import { skyName } from '../rules/sky-dial-turns-every-round.js';
 import { startLunge } from '../feel/attack-lunge-with-trail.js';
 import { CUES } from '../sound/sound-cues.js';
-import { DIAL, MERIDIAN, VIGIL_AT, laneCentre, veilCentre } from '../view/table-layout.js';
+import { MERIDIAN, VIGIL_AT, laneCentre, veilCentre } from '../view/table-layout.js';
 
 export function playDuelEvents(app, events) {
   const { sprites, sparks, words, dial, shake } = app.feel;
@@ -51,14 +50,12 @@ export function playDuelEvents(app, events) {
       case 'veil-spring': {
         sprites.reveal(event.uid, 1.3);
         const at = veilCentre(event.who, event.lane);
-        words.float(at.x, at.y - 56, `${CARDS[event.id].name.toUpperCase()}!`, '#ffe27a', 26);
         sparks.burst(at.x, at.y, KINS[CARDS[event.id].kin].colour, 26, 240);
         app.sound.play(CUES.spring);
         break;
       }
       case 'sky-turn':
         dial.aim(event.skyIndex);
-        words.float(DIAL.x, DIAL.y - DIAL.r - 26, skyName(event.skyIndex), '#ffffff', 30);
         app.sound.play(CUES.dial);
         break;
       case 'boost': {
@@ -69,7 +66,6 @@ export function playDuelEvents(app, events) {
       }
       case 'trick': {
         if (event.who === 'rival') sprites.reveal(event.uid, 1.3, { x: MERIDIAN.x, y: MERIDIAN.y, scale: 1, rot: 0 });
-        words.float(MERIDIAN.x, MERIDIAN.y + 110, CARDS[event.id].name.toUpperCase(), '#ffffff', 26);
         break;
       }
       case 'fade': {

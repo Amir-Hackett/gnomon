@@ -1,6 +1,5 @@
 // The rival's intent drawn over the lanes: a red arrow straight down each lane it will strike,
-// tagged with whose move it is and its forecast ("RIVAL: 9 vs 6 WINS", "RIVAL: -7 VIGIL"). Tags
-// are staggered so neighbours never touch. Planned wakes show as a ghost card name over the lane.
+// carrying its numbers ("9 vs 6", "-7" on an open lane). Planned wakes show as a ghost over the lane.
 import { CARDS } from '../rules/card-catalogue.js';
 import { OUTCOME_DESTROYS, OUTCOME_FALLS, OUTCOME_VIGIL } from '../rules/attack-forecast-with-every-modifier.js';
 import { CARD, LANE_X, ROW_Y, VEIL_X } from './table-layout.js';
@@ -13,7 +12,7 @@ const TAG_NUDGE = [0, 0, 0];
 function arrowPath(lane) {
   const x = LANE_X[lane];
   const top = ROW_Y.rival + CARD.h / 2 - 6;
-  const bottom = ROW_Y.player - CARD.h / 2 - 26;
+  const bottom = ROW_Y.player - CARD.h / 2 - 14;
   return { x0: x, y0: top, c1x: x, c1y: top + 60, c2x: x, c2y: bottom - 60, x1: x, y1: bottom, tagX: x + TAG_NUDGE[lane], tagY: TAG_Y[lane] };
 }
 
@@ -62,9 +61,8 @@ export function drawIntentArrows(ctx, previews, time) {
     ctx.strokeStyle = '#3a0602';
     ctx.stroke();
     ctx.restore();
-    const result = forecast.snared ? 'SNARED' : forecast.outcome === OUTCOME_VIGIL ? `-${forecast.attack.total} VIGIL` : forecast.outcome === OUTCOME_DESTROYS ? `${forecast.short} WINS` : forecast.outcome === OUTCOME_FALLS ? `${forecast.short} FAILS` : `${forecast.short} TRADE`;
-    const words = `RIVAL: ${result}`;
-    tag(ctx, words, path.tagX, path.tagY, losing ? '#5b6078' : '#c8261b');
+    const words = forecast.snared ? 'SNARED' : forecast.outcome === OUTCOME_VIGIL ? `-${forecast.attack.total}` : forecast.short;
+    tag(ctx, words, path.tagX, path.tagY, losing ? '#5b6078' : forecast.outcome === OUTCOME_DESTROYS || forecast.outcome === OUTCOME_VIGIL ? '#c8261b' : '#a8741b');
   }
 }
 

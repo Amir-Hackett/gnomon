@@ -39,6 +39,7 @@ export function attack(duel, who, lane) {
 
   if (foe.lanes[lane]) {
     const guard = strengthBreakdown(foe, lane, 'defend', duel.skyIndex).total;
+    emit(duel, 'clash', { who, lane, id: side.lanes[lane].id, total, guard });
     if (total >= guard) destroy(duel, foeWho, lane);
     if (total <= guard) destroy(duel, who, lane);
   } else if (total > 0) {

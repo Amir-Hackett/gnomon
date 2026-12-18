@@ -12,6 +12,7 @@ import { AGAIN_BUTTON } from '../view/screen-results.js';
 import { CUES } from '../sound/sound-cues.js';
 import { cardTargets } from './where-each-card-belongs.js';
 import { playDuelEvents } from './duel-events-to-feel.js';
+import { headlineFromEvents } from './headline-for-each-moment.js';
 import { stepRivalTurn } from './rival-turn-pacing.js';
 import { clickDuel, hoverDuel, keyDuel } from './player-turn-controls.js';
 
@@ -81,7 +82,9 @@ export function updateApp(app, dt) {
   if (app.screen !== 'duel' && app.screen !== 'results') return;
   if (app.screen === 'duel') {
     stepRivalTurn(app, dt);
-    playDuelEvents(app, takeEvents(app.duel));
+    const events = takeEvents(app.duel);
+    playDuelEvents(app, events);
+    headlineFromEvents(app, events);
     refreshPreviews(app);
     if (app.duel.winner !== null && app.overTimer > 0) {
       app.overTimer -= dt;
