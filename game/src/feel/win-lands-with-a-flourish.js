@@ -1,6 +1,4 @@
-// A win lands with a flourish: a burst of sunlight behind the result, turning rays, rings of light
-// rolling outward and a shower of kin sigils, while the title drops in with an overshoot. A loss
-// gets the opposite: the light drains and the title sinks in slowly.
+// A win lands with a flourish (sunburst, rays, rings, sigil shower, overshoot); a loss drains.
 import { KIN_ORDER } from '../rules/kins-colour-and-shape.js';
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';
 

@@ -162,11 +162,7 @@ export function planRivalIntent(duel) {
   return { actions, skyIndex: sim.skyIndex, planRound: duel.round };
 }
 
-/**
- * The rival's attacks as they would land right now, given everything the player has done since the
- * plan: the planned wakes and tricks are played forward on a copy, then each declared attack is
- * forecast. The arrows over the lanes draw from this.
- */
+/** The declared attacks as they would land now: planned wakes and tricks played forward on a copy. */
 export function previewIntent(duel) {
   if (!duel.intent) return [];
   const sim = simulationOf(duel);

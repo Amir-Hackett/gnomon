@@ -42,11 +42,7 @@ function finish(forecast) {
   };
 }
 
-/**
- * The forecast as the player can know it. A veil of the player's own in the defending lane is no
- * secret to them, so its effect is counted the way resolve-an-attack will apply it (Mirror Pool -4,
- * Briar Snare destroys an attacker of 5 or less); a rival's veil stays hidden and uncounted.
- */
+/** The forecast as the player can know it: their own veil counted, a rival's veil hidden. */
 export function forecastAsSeen(duel, who, lane) {
   const forecast = forecastAttack(duel, who, lane);
   const defender = otherSide(who);

@@ -1,5 +1,4 @@
-// The great sky dial set into the table: an engraved brass bezel naming the four steps, a face of
-// four skies with the current one lit, and a gnomon blade at an eased angle casting its shadow.
+// The great sky dial set into the table: brass bezel, four skies, a gnomon blade and its shadow.
 import { SKY_STEPS } from '../rules/sky-dial-turns-every-round.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, measure } from './heavy-type.js';

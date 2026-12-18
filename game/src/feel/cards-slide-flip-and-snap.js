@@ -21,10 +21,7 @@ export function createCardSprites({ onSnap = () => {}, onFlip = () => {} } = {})
     return sprite;
   }
 
-  /**
-   * Bring every sprite one step closer to `targets` (uid -> { x, y, rot, scale, face, z, ... }).
-   * `spawnFor(uid, target)` says where a card new to the table appears from.
-   */
+  /** Ease every sprite toward `targets`; `spawnFor` says where a new card appears from. */
   function sync(targets, dt, spawnFor) {
     for (const [uid, target] of targets) {
       const sprite = sprites.get(uid) ?? spawn(uid, target, spawnFor(uid, target));

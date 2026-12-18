@@ -1,6 +1,4 @@
-// The card table: a walnut rail with grain and a brass trim around a felt bed. The felt takes the
-// sky's light: warm sunlight spilling from the great dial by day, cool moonlight by night, with a
-// vignette that sinks the corners. Lane wells are pressed into the felt.
+// The card table: walnut rail, brass trim, felt lit by the sky from the great dial; lane wells.
 import { STAGE } from './stage-scales-to-window.js';
 
 const RAIL = 16;

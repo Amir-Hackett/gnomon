@@ -1,5 +1,4 @@
-// A real card face centred on the origin: a frame in its kin's colour, a large art window, the name
-// on a banner, the cost in a kin-shaped corner gem, one rules line, SUN and MOON corner badges.
+// A card face: kin frame, art window, name banner, cost gem, one rules line, SUN/MOON corner badges.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
 import { drawKinSigil } from '../art/kin-sigil-shapes.js';

@@ -1,6 +1,4 @@
-// A card's art window: a small scene in its kin's light (ember dunes, tide swell, moth night, thorn
-// hills, cog works) with the creature or emblem standing large and rim-lit against it. Each window
-// is painted once per size into an offscreen canvas and reused.
+// A card's art window: a scene in its kin's light with the creature large and rim-lit; cached.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
 import { drawCardArt } from './draw-card-art.js';

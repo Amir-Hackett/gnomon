@@ -1,6 +1,4 @@
-// Boot and the one loop. The modules that make the game deep and make it feel good load first, so
-// they lead the source; then the table, the screens and the input. Every animation frame the
-// world advances and the whole stage is repainted, so a capture is never blank.
+// Boot and the one loop: depth and feel modules load first; music loads last.
 import './rules/opponent-you-can-read-and-counter.js';
 import './rules/cards-that-combine.js';
 import './rules/attack-forecast-with-every-modifier.js';

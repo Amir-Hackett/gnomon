@@ -13,10 +13,7 @@ function spring(duel, who, lane) {
   return veil;
 }
 
-/**
- * An attack is coming into `lane` of `defender`. Springs a veil set there, if one waits for attacks,
- * and returns what it does to the attack: a strength change, or the attacker destroyed outright.
- */
+/** An attack into `lane` of `defender` springs a waiting veil; returns its change to the attack. */
 export function springOnAttack(duel, defender, lane, attackTotal) {
   const veil = duel.sides[defender].veils[lane];
   if (!veil || CARDS[veil.id].trigger !== 'attacked') return { change: 0, destroyAttacker: false, label: null };

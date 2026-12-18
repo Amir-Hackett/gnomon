@@ -1,7 +1,4 @@
-// The duelists as people: a framed bust for each rival and for you, lit from the side, drawn in a
-// 100 x 130 box. Each has its own head-dress, face and token: the lamplighter's hat and lantern,
-// the tide warden's shell circlet, the abbess's wimple and moth wings, the stillwright's brass mask
-// and gear halo, and your hood and astrolabe.
+// The duelists as people: a framed bust for each rival and for you, in a 100 x 130 box.
 
 const LOOKS = {
   wick: { back: ['#ffcf7a', '#7a2a0e'], robe: '#8f2a10', trim: '#ffb84a', skin: '#e9b48a', head: 'hat', token: 'lantern', eyes: '#2a1206' },
