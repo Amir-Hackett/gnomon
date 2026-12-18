@@ -6,14 +6,14 @@ import { forecastAsSeen, forecastAttack } from '../rules/attack-forecast-with-ev
 import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { drawTrail } from '../feel/attack-lunge-with-trail.js';
 import { STAGE } from './stage-scales-to-window.js';
-import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SEATS, SKY_STRIP, VEIL, VEIL_X, laneCentre, veilCentre } from './table-layout.js';
+import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SEATS, SKY_CHART, VEIL, VEIL_X, laneCentre, veilCentre } from './table-layout.js';
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTable } from './draw-table.js';
 import { drawRivalHandCount } from './draw-hand-fan.js';
 import { drawHeadlineBanner } from './draw-headline-banner.js';
 import { chooseHeadline } from '../app/headline-for-each-moment.js';
 import { drawSkyDial } from './draw-sky-dial.js';
-import { drawForecastStrip } from './draw-forecast-strip.js';
+import { drawSkyChart } from './draw-sky-chart.js';
 import { drawHookBanner } from './draw-hook-banner.js';
 import { drawDuelistSeat } from './draw-duelist-seats.js';
 import { drawCardFace } from './draw-card-face.js';
@@ -172,7 +172,7 @@ export function drawDuelScreen(ctx, app) {
   drawSidePanels(ctx, app);
   drawDeckPile(ctx, DECK_AT.rival, duel.sides.rival.deck.length);
   drawDeckPile(ctx, DECK_AT.player, duel.sides.player.deck.length);
-  drawForecastStrip(ctx, SKY_STRIP, duel.skyIndex, duel.round);
+  drawSkyChart(ctx, SKY_CHART, duel.skyIndex);
   drawSkyDial(ctx, DIAL.x, DIAL.y, DIAL.r, app.feel.dial.angle(), duel.skyIndex, duel.round);
   if (options.some((option) => option.who === null)) {
     ctx.save();

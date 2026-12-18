@@ -17,9 +17,9 @@ export const HEADER_H = 64;
 
 export const SEATS = { rival: { x: 22, y: 78, w: 282, h: 152 }, player: { x: 22, y: 630, w: 282, h: 154 } };
 export const VIGIL_AT = { rival: { x: 160, y: 180 }, player: { x: 160, y: 734 } };
-export const SKY_STRIP = { x: 1004, y: 412, w: 260, h: 98 };
-export const FORECAST_PANEL = { x: 1004, y: 238, w: 260, h: 166 };
-export const END_TURN = { x: 1022, y: 526, w: 224, h: 62 };
+export const SKY_CHART = { x: 1004, y: 400, w: 260, h: 168 };
+export const FORECAST_PANEL = { x: 1004, y: 238, w: 260, h: 156 };
+export const END_TURN = { x: 1022, y: 578, w: 224, h: 54 };
 export const DECK_AT = { player: { x: 1206, y: 714 }, rival: { x: 958, y: 112 } };
 export const MUTE_AT = { x: 1250, y: 782 };
 export const INTENT_LIST = { x: 1004, y: 80, w: 260, h: 150 };
