@@ -30,6 +30,7 @@ import { drawDraftScreen } from './view/screen-draft.js';
 import { drawResultsScreen } from './view/screen-results.js';
 import { replay, runToken } from './app/scripted-replay-from-url.js';
 import { SCENES } from './app/scripted-scenes.js';
+import { createMusic } from './sound/background-music-follows-the-duel.js';
 
 const params = new URLSearchParams(window.location.search);
 const scene = SCENES[params.get('scene') ?? ''] ?? null;
@@ -39,6 +40,7 @@ const seed = Number.isInteger(seedParam) ? seedParam >>> 0 : Math.floor(Math.ran
 const canvas = document.getElementById('table');
 const stage = createStage(canvas);
 const sound = createSound();
+const music = createMusic();
 const feel = {
   sprites: createCardSprites({ onSnap: (sprite) => { if (sprite.target?.zone === 'lane' || sprite.target?.zone === 'veil') sound.play(CUES.snap); }, onFlip: () => sound.play(CUES.flip) }),
   dealer: createDealer(),
@@ -82,15 +84,21 @@ function frame(now) {
   last = now;
   if (Number.isFinite(freezeAfter)) dt = 0;
   if (dt > 0) updateApp(app, dt);
+  music.update(app);
   paint();
 }
 requestAnimationFrame(frame);
 
-canvas.addEventListener('pointerdown', (event) => clickApp(app, stage.toStage(event.clientX, event.clientY)));
+canvas.addEventListener('pointerdown', (event) => {
+  music.start();
+  clickApp(app, stage.toStage(event.clientX, event.clientY));
+});
 canvas.addEventListener('pointermove', (event) => hoverApp(app, stage.toStage(event.clientX, event.clientY)));
 window.addEventListener('keydown', (event) => {
   if (event.repeat) return;
+  music.start();
   keyApp(app, event.code);
   if (['Space', 'Enter'].includes(event.code)) event.preventDefault();
 });
 window.__gnomon = app;
+app.music = music;
