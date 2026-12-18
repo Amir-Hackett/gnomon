@@ -132,5 +132,11 @@ export function createStrikes() {
     drawNumber(ctx, since, fade);
   }
 
-  return { start, update, draw, active: () => strike !== null, clear: () => { strike = null; } };
+  /** The strike in flight, for the light under its lane: where it runs, its colour and how faded it is. */
+  function focus() {
+    if (!strike) return null;
+    return { from: strike.from, to: strike.to, colour: strike.colour, fade: strike.age < LIFE - 0.6 ? 1 : (LIFE - strike.age) / 0.6 };
+  }
+
+  return { start, update, draw, focus, clear: () => { strike = null; } };
 }

@@ -14,6 +14,7 @@ import { drawHeadlineBanner } from './draw-headline-banner.js';
 import { chooseHeadline } from '../app/headline-for-each-moment.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawSkyChart } from './draw-sky-chart.js';
+import { drawCardGlow, drawLanePools, readyToAct } from './draw-glow-and-light.js';
 import { drawHookBanner } from './draw-hook-banner.js';
 import { drawDuelistSeat } from './draw-duelist-seats.js';
 import { drawCardFace } from './draw-card-face.js';
@@ -35,13 +36,19 @@ function drawDeckPile(ctx, at, count) {
   drawText(ctx, String(count), at.x, at.y + 6, { size: 26, weight: 900, align: 'center', baseline: 'middle', colour: '#ffffff', outline: '#000', outlineWidth: 5 });
 }
 
-function drawSprite(ctx, app, sprite) {
+function drawSprite(ctx, app, sprite, ready) {
   const target = sprite.target;
   if (!target) return;
   const at = app.feel.sprites.drawnAt(sprite);
   const w = target.w;
   const h = target.h;
   if (sprite.trail.length) drawTrail(ctx, sprite, w * sprite.scale, h * sprite.scale, KINS[CARDS[target.id].kin].colour);
+  const focus = app.feel.strikes.focus();
+  const acting = sprite.lunge || (focus && Math.hypot(focus.from.x - target.x, focus.from.y - target.y) < 2);
+  if (target.zone === 'lane' && sprite.flip >= 0.5 && (acting || ready.has(sprite.uid))) {
+    const strength = acting ? 1 : 0.7 + 0.3 * Math.sin(app.time * 3);
+    drawCardGlow(ctx, at.x, at.y, w * sprite.scale, h * sprite.scale, sprite.rot, KINS[CARDS[target.id].kin].colour, strength);
+  }
   ctx.save();
   ctx.globalAlpha = sprite.alpha;
   // shadow: deeper and further as the card lifts
@@ -184,9 +191,11 @@ export function drawDuelScreen(ctx, app) {
     ctx.restore();
   }
 
+  drawLanePools(ctx, app);
   drawPlannedMoves(ctx, duel.turn === 'player' ? app.previews : [], app.time);
   if (duel.winner === null) drawHeadlineBanner(ctx, chooseHeadline(app));
-  for (const sprite of app.feel.sprites.ordered()) drawSprite(ctx, app, sprite);
+  const ready = readyToAct(app);
+  for (const sprite of app.feel.sprites.ordered()) drawSprite(ctx, app, sprite, ready);
   drawRivalHandCount(ctx, duel.sides.rival.hand.length);
   drawBondChains(ctx, duel);
   if (duel.turn === 'player' && duel.winner === null) drawIntentArrows(ctx, app.previews, app.time);
