@@ -9,7 +9,8 @@ import { drawSkyDial, stepAngle } from './draw-sky-dial.js';
 import { drawCardFace } from './draw-card-face.js';
 import { drawButton } from './draw-buttons.js';
 import { drawText, roundRect } from './heavy-type.js';
-import { HOOK_LINE, countTotals } from './draw-hook-banner.js';
+import { HOOK_LINE } from './draw-hook-banner.js';
+import { drawTotalsStrip } from './draw-totals-strip.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 
 export const BEGIN_BUTTON = { x: 490, y: 706, w: 300, h: 60 };
@@ -60,8 +61,7 @@ export function drawTitleScreen(ctx, app) {
   });
   drawText(ctx, 'The last one breaks the sky.', 990, 400, { size: 18, weight: 800, colour: '#ffd166' });
 
-  const totals = countTotals();
-  drawText(ctx, `${totals.cards} CARDS · ${totals.kins} KINS · ${totals.rivals} RIVALS · ${totals.veils} VEILS · ${totals.tricks} TRICKS`, 640, 494, { size: 18, weight: 900, align: 'center', colour: PALETTE.brassLight, outline: '#22180f', outlineWidth: 5 });
+  drawTotalsStrip(ctx, 640, 502, { big: 30, align: 'center', outline: '#22180f', gap: 18 });
   drawButton(ctx, BEGIN_BUTTON, 'BEGIN THE JOURNEY', { hot: Math.sin(t * 3) > 0, size: 24 });
   drawText(ctx, 'Click or press Space', 640, 790, { size: 18, weight: 800, align: 'center', colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
 }
