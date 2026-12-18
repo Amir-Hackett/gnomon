@@ -7,7 +7,7 @@
 // v<h>.<l> set a veil; t<h>.<p|r><l> cast a trick on a lane (t<h>.x for no target); a<l> attack;
 // E end the turn (the rival's turn plays at once); B the autopilot plays your turn; P pass turns
 // until the duel ends; R autopilot turns until the duel ends; G leave the ended duel;
-// D<n> take draft card n; S skip the draft.
+// D<n> take draft card n; S skip the draft; k<Code> press a key (kDigit2 picks the second card).
 import { wakeCreature } from '../rules/wake-a-creature.js';
 import { setVeil } from '../rules/veil-a-card-face-down.js';
 import { castTrick } from '../rules/tricks-change-sun-and-moon.js';
@@ -15,7 +15,7 @@ import { attack } from '../rules/resolve-an-attack.js';
 import { playRivalTurnAtOnce } from '../rules/round-and-turn-flow.js';
 import { takeEvents } from '../rules/duel-state.js';
 import { autopilotPlayerTurn } from './autopilot-player-turn.js';
-import { leaveDuel, pickDraft, startJourney } from './journey-screens-flow.js';
+import { keyApp, leaveDuel, pickDraft, startJourney } from './journey-screens-flow.js';
 
 function untilOver(app, playTurn) {
   for (let guard = 0; guard < 80 && app.duel.winner === null; guard += 1) {
@@ -45,6 +45,7 @@ export function runToken(app, token) {
   if (head === 'G') return leaveDuel(app);
   if (head === 'D') return pickDraft(app, Number(rest));
   if (head === 'S') return pickDraft(app, null);
+  if (head === 'k') return keyApp(app, rest);
   throw new Error(`unknown replay token ${token}`);
 }
 

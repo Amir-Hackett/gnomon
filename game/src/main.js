@@ -28,7 +28,7 @@ import { drawTitleScreen } from './view/screen-title.js';
 import { drawDuelScreen } from './view/screen-duel.js';
 import { drawDraftScreen } from './view/screen-draft.js';
 import { drawResultsScreen } from './view/screen-results.js';
-import { replay } from './app/scripted-replay-from-url.js';
+import { replay, runToken } from './app/scripted-replay-from-url.js';
 import { SCENES } from './app/scripted-scenes.js';
 
 const params = new URLSearchParams(window.location.search);
@@ -57,7 +57,9 @@ if (tokens.length) {
 }
 const hover = (params.get('hover') ?? scene?.hover ?? '').split(',').map(Number);
 if (hover.length === 2 && hover.every(Number.isFinite)) hoverApp(app, { x: hover[0], y: hover[1] });
-if (scene?.afterReplay) scene.afterReplay(app);
+// live tokens play after the table has settled, with their animations, so a capture can catch them mid-motion
+const live = (params.get('live') ?? scene?.live ?? '').split(',').filter(Boolean);
+for (const token of live) runToken(app, token);
 const freezeAfter = Number(params.get('freeze') ?? scene?.freeze ?? NaN);
 if (Number.isFinite(freezeAfter)) {
   // a capture: play the animations forward in fixed steps to the chosen moment, then hold it
