@@ -1,4 +1,4 @@
-// Rival portraits (hooded figure and sign) and the player's brass astrolabe.
+// Small round rival badges (hooded figure and sign) for the journey bar, title and draft.
 
 function hood(ctx, x, y, r, colour) {
   ctx.fillStyle = colour;
@@ -80,31 +80,3 @@ export function drawRivalPortrait(ctx, rival, x, y, r) {
   ctx.stroke();
 }
 
-export function drawPlayerAstrolabe(ctx, x, y, r) {
-  ctx.save();
-  ctx.fillStyle = '#2a1d0c';
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#f0cf7a';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.arc(x, y, r * 0.7, 0, Math.PI * 2);
-  ctx.moveTo(x - r * 0.7, y); ctx.lineTo(x + r * 0.7, y);
-  ctx.moveTo(x, y - r * 0.7); ctx.lineTo(x, y + r * 0.7);
-  ctx.stroke();
-  ctx.fillStyle = '#ffb21a';
-  ctx.beginPath();
-  ctx.arc(x - r * 0.3, y - r * 0.3, r * 0.18, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#7fd0ff';
-  ctx.beginPath();
-  ctx.arc(x + r * 0.3, y + r * 0.3, r * 0.18, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = '#c99a3e';
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.stroke();
-}

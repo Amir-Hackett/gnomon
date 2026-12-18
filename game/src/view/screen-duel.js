@@ -5,16 +5,15 @@ import { KINS } from '../rules/kins-colour-and-shape.js';
 import { forecastAsSeen, forecastAttack } from '../rules/attack-forecast-with-every-modifier.js';
 import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { drawTrail } from '../feel/attack-lunge-with-trail.js';
-import { drawRivalPortrait, drawPlayerAstrolabe } from '../art/rival-portraits.js';
 import { STAGE } from './stage-scales-to-window.js';
-import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
+import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SEATS, SKY_STRIP, VEIL, VEIL_X, laneCentre, veilCentre } from './table-layout.js';
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTable } from './draw-table.js';
 import { drawRivalHandCount } from './draw-hand-fan.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawForecastStrip } from './draw-forecast-strip.js';
 import { drawHookBanner } from './draw-hook-banner.js';
-import { drawHours, drawVigil } from './draw-vigil-and-hours.js';
+import { drawDuelistSeat } from './draw-duelist-seats.js';
 import { drawCardFace } from './draw-card-face.js';
 import { drawCardBack } from './draw-card-back.js';
 import { drawIntentArrows, drawPlannedMoves } from './draw-intent-arrows.js';
@@ -141,12 +140,10 @@ function drawIntentList(ctx, app) {
 function drawSidePanels(ctx, app) {
   const duel = app.duel;
   const { player, rival } = duel.sides;
-  drawRivalPortrait(ctx, duel.rival, 190, 110, 30);
-  drawVigil(ctx, VIGIL_AT.rival.x, VIGIL_AT.rival.y, rival.vigil, rival.startVigil, app.flash.rival, 'RIVAL VIGIL');
-  drawHours(ctx, 150, 180, duel.turn === 'rival' ? rival.hours : Math.min(8, rival.maxHours + 1), duel.turn === 'rival' ? rival.maxHours : Math.min(8, rival.maxHours + 1));
-  drawVigil(ctx, VIGIL_AT.player.x, VIGIL_AT.player.y, player.vigil, player.startVigil, app.flash.player, 'YOUR VIGIL');
-  drawHours(ctx, 150, 700, player.hours, player.maxHours);
-  drawPlayerAstrolabe(ctx, 190, 750, 26);
+  const coming = Math.min(8, rival.maxHours + 1);
+  const rivalShown = { ...rival, hours: duel.turn === 'rival' ? rival.hours : coming, maxHours: duel.turn === 'rival' ? rival.maxHours : coming };
+  drawDuelistSeat(ctx, SEATS.rival, duel.rival.id, duel.rival.name, `${duel.rival.title} · YOUR RIVAL`, rivalShown, app.flash.rival, duel.turn === 'rival');
+  drawDuelistSeat(ctx, SEATS.player, 'keeper', 'The Keeper', 'YOU · READER OF THE SKY', player, app.flash.player, duel.turn === 'player');
 }
 
 export function drawDuelScreen(ctx, app) {

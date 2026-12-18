@@ -15,8 +15,8 @@ export const DIAL = { x: 192, y: 428, r: 132 };
 export const MERIDIAN = { x: 730, y: 344 };
 export const HEADER_H = 64;
 
-export const SEATS = { rival: { x: 22, y: 78, w: 250, h: 150 }, player: { x: 22, y: 630, w: 250, h: 154 } };
-export const VIGIL_AT = { rival: { x: 70, y: 152 }, player: { x: 70, y: 706 } };
+export const SEATS = { rival: { x: 22, y: 78, w: 282, h: 152 }, player: { x: 22, y: 630, w: 282, h: 154 } };
+export const VIGIL_AT = { rival: { x: 160, y: 180 }, player: { x: 160, y: 734 } };
 export const SKY_STRIP = { x: 1004, y: 412, w: 260, h: 98 };
 export const FORECAST_PANEL = { x: 1004, y: 238, w: 260, h: 166 };
 export const END_TURN = { x: 1022, y: 526, w: 224, h: 62 };
