@@ -1,18 +1,20 @@
-// The rival's intent drawn over the lanes: a red arrow from each creature that will attack, down
-// to the lane it strikes, with its forecast on a tag ("9 vs 6 DESTROYS", "-7 VIGIL"). The middle
-// lane's arrow bends around the dial. Planned wakes show as a ghost card name over the empty lane.
+// The rival's intent drawn over the lanes: a red arrow straight down each lane it will strike,
+// tagged with whose move it is and its forecast ("RIVAL: 9 vs 6 WINS", "RIVAL: -7 VIGIL"). Tags
+// are staggered so neighbours never touch. Planned wakes show as a ghost card name over the lane.
 import { CARDS } from '../rules/card-catalogue.js';
 import { OUTCOME_DESTROYS, OUTCOME_FALLS, OUTCOME_VIGIL } from '../rules/attack-forecast-with-every-modifier.js';
-import { CARD, DIAL, LANE_X, ROW_Y, VEIL_X } from './table-layout.js';
+import { CARD, LANE_X, ROW_Y, VEIL_X } from './table-layout.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, measure, roundRect } from './heavy-type.js';
+
+const TAG_Y = [352, 412, 352];
+const TAG_NUDGE = [16, 0, 0];
 
 function arrowPath(lane) {
   const x = LANE_X[lane];
   const top = ROW_Y.rival + CARD.h / 2 - 6;
   const bottom = ROW_Y.player - CARD.h / 2 - 26;
-  if (lane === 1) return { x0: x + 24, y0: top, c1x: DIAL.x + DIAL.r + 70, c1y: top + 40, c2x: DIAL.x + DIAL.r + 70, c2y: bottom - 40, x1: x + 24, y1: bottom, tagX: DIAL.x + DIAL.r + 52, tagY: DIAL.y - 34 };
-  return { x0: x, y0: top, c1x: x, c1y: top + 60, c2x: x, c2y: bottom - 60, x1: x, y1: bottom, tagX: x, tagY: DIAL.y + (lane === 2 ? 26 : 0) };
+  return { x0: x, y0: top, c1x: x, c1y: top + 60, c2x: x, c2y: bottom - 60, x1: x, y1: bottom, tagX: x + TAG_NUDGE[lane], tagY: TAG_Y[lane] };
 }
 
 function tag(ctx, text, x, y, colour) {
@@ -60,7 +62,8 @@ export function drawIntentArrows(ctx, previews, time) {
     ctx.strokeStyle = '#3a0602';
     ctx.stroke();
     ctx.restore();
-    const words = forecast.outcome === OUTCOME_VIGIL ? `-${forecast.attack.total} VIGIL` : forecast.outcome === OUTCOME_DESTROYS ? `${forecast.short} WINS` : forecast.outcome === OUTCOME_FALLS ? `${forecast.short} FAILS` : `${forecast.short} BOTH FALL`;
+    const result = forecast.snared ? 'SNARED' : forecast.outcome === OUTCOME_VIGIL ? `-${forecast.attack.total} VIGIL` : forecast.outcome === OUTCOME_DESTROYS ? `${forecast.short} WINS` : forecast.outcome === OUTCOME_FALLS ? `${forecast.short} FAILS` : `${forecast.short} TRADE`;
+    const words = `RIVAL: ${result}`;
     tag(ctx, words, path.tagX, path.tagY, losing ? '#5b6078' : '#c8261b');
   }
 }

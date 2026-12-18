@@ -1,7 +1,7 @@
 // The table itself: the left half warm parchment under sun rays, the right half indigo night with
-// stars, meeting on the line through the sky dial. The half the sky is on is lit; the other rests.
+// stars, meeting on the meridian. The half the sky is on is lit; the other rests.
 import { STAGE } from './stage-scales-to-window.js';
-import { DIAL } from './table-layout.js';
+import { MERIDIAN as DIAL } from './table-layout.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 
 const STARS = [];

@@ -48,7 +48,10 @@ export function drawAttackForecastPanel(ctx, box, forecast, heading) {
     drawText(ctx, 'vs open lane', box.x + 70, y + 18, { size: 18, weight: 900, colour: '#d8d4ea' });
   }
   y += 30;
-  const verdict = forecast.defend ? forecast.outcome : `-${forecast.attack.total} VIGIL`;
+  const verdict = forecast.snared ? `${forecast.veilName.toUpperCase()}: IT FALLS` : forecast.defend ? forecast.outcome : `-${forecast.attack.total} VIGIL`;
   const colour = forecast.outcome === OUTCOME_DESTROYS ? PALETTE.good : forecast.outcome === OUTCOME_FALLS ? PALETTE.danger : forecast.outcome === OUTCOME_BOTH ? '#ffcf4a' : '#ff8a5e';
-  drawText(ctx, verdict + (forecast.veiled ? '  VEIL?' : ''), box.x + 12, Math.min(y + 24, box.y + box.h - 12), { size: 26, weight: 900, colour, outline: '#000', outlineWidth: 4 });
+  const verdictY = Math.min(y + 24, box.y + box.h - 12);
+  drawText(ctx, verdict, box.x + 12, verdictY, { size: 26, weight: 900, colour, outline: '#000', outlineWidth: 4, maxWidth: box.w - (forecast.veiled ? 190 : 24) });
+  // a rival's veil is a fact the player can see (its kin, not its face), stated beside the verdict
+  if (forecast.veiled) drawText(ctx, 'RIVAL VEIL HERE', box.x + box.w - 12, verdictY - 2, { size: 18, weight: 900, align: 'right', colour: '#b9b4ff' });
 }

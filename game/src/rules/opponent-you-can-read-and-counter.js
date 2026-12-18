@@ -1,7 +1,7 @@
 // The rival plans its whole next turn at the start of yours and shows it (wakes, trick, where a veil
 // goes, attacks with forecasts), then does exactly that: read it and answer.
 import { CARDS, hasKey } from './card-catalogue.js';
-import { forecastAttack, OUTCOME_BOTH, OUTCOME_DESTROYS, OUTCOME_VIGIL } from './attack-forecast-with-every-modifier.js';
+import { forecastAsSeen, forecastAttack, OUTCOME_BOTH, OUTCOME_DESTROYS, OUTCOME_VIGIL } from './attack-forecast-with-every-modifier.js';
 import { hoursForTurn } from './hours-to-summon.js';
 import { isNight } from './sky-dial-turns-every-round.js';
 import { wakeCreature, wakeLanes } from './wake-a-creature.js';
@@ -176,7 +176,7 @@ export function previewIntent(duel) {
     if (action.kind === 'attack') {
       const creature = sim.sides.rival.lanes[action.lane];
       if (!creature || creature.uid !== action.uid) { previews.push({ action, forecast: null, gone: true }); continue; }
-      previews.push({ action, forecast: forecastAttack(sim, 'rival', action.lane), gone: false });
+      previews.push({ action, forecast: forecastAsSeen(sim, 'rival', action.lane), gone: false });
     } else {
       applyRivalAction(sim, action);
       previews.push({ action, forecast: null, gone: false });

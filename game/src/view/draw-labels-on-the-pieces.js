@@ -1,6 +1,5 @@
-// Labels that sit on the pieces and narrate the moment: what a ready creature of yours would do if it
-// struck now ("STRIKE: 9 vs 6 WINS"), a hidden veil waiting behind a rival lane, a creature that is
-// still drowsy, the bond between two creatures of one kin.
+// Labels on the pieces: what a ready creature of yours would do if it struck now ("YOU: 9 vs 6
+// WINS", green; the rival's arrows say "RIVAL:" in red), and a hidden veil behind a rival lane.
 import { forecastAttack, OUTCOME_DESTROYS, OUTCOME_FALLS, OUTCOME_VIGIL } from '../rules/attack-forecast-with-every-modifier.js';
 import { canAttack } from '../rules/resolve-an-attack.js';
 import { CARD, laneCentre, veilCentre } from './table-layout.js';
@@ -25,9 +24,10 @@ export function drawPieceLabels(ctx, app) {
       if (!canAttack(duel, 'player', lane)) continue;
       const forecast = forecastAttack(duel, 'player', lane);
       const at = laneCentre('player', lane);
-      const words = forecast.outcome === OUTCOME_VIGIL ? `STRIKE: -${forecast.attack.total} VIGIL` : forecast.outcome === OUTCOME_DESTROYS ? `STRIKE: ${forecast.short} WINS` : forecast.outcome === OUTCOME_FALLS ? `HOLD: ${forecast.short} LOSES` : `STRIKE: ${forecast.short} TRADE`;
+      const result = forecast.outcome === OUTCOME_VIGIL ? `-${forecast.attack.total} VIGIL` : forecast.outcome === OUTCOME_DESTROYS ? `${forecast.short} WINS` : forecast.outcome === OUTCOME_FALLS ? `${forecast.short} LOSES` : `${forecast.short} TRADE`;
+      const words = `YOU: ${result}`;
       const fill = forecast.outcome === OUTCOME_FALLS ? '#5b6078' : forecast.outcome === OUTCOME_DESTROYS || forecast.outcome === OUTCOME_VIGIL ? PALETTE.good : '#ffcf4a';
-      pill(ctx, words, at.x, at.y - CARD.h / 2 - 12, fill, forecast.outcome === OUTCOME_FALLS ? '#ffffff' : '#0d2414');
+      pill(ctx, words, at.x, at.y - CARD.h / 2 - 13, fill, forecast.outcome === OUTCOME_FALLS ? '#ffffff' : '#0d2414', 18);
     }
   }
   for (let lane = 0; lane < 3; lane += 1) {

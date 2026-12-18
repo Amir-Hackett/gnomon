@@ -2,12 +2,12 @@
 // the lanes and veils, every card where its sprite is, the rival's intent and the attack forecast.
 import { CARDS } from '../rules/card-catalogue.js';
 import { KINS } from '../rules/kins-colour-and-shape.js';
-import { forecastAttack } from '../rules/attack-forecast-with-every-modifier.js';
+import { forecastAsSeen, forecastAttack } from '../rules/attack-forecast-with-every-modifier.js';
 import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { drawTrail } from '../feel/attack-lunge-with-trail.js';
 import { drawRivalPortrait, drawPlayerAstrolabe } from '../art/rival-portraits.js';
 import { STAGE } from './stage-scales-to-window.js';
-import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, HOURS_AT, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
+import { CARD, DECK_AT, DIAL, MERIDIAN, END_TURN, FORECAST_PANEL, HOURS_AT, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTableSplit } from './draw-table-split-by-day-and-night.js';
 import { drawSkyDial } from './draw-sky-dial.js';
@@ -109,7 +109,7 @@ export function chooseForecast(app) {
     if (hover.who === 'player') return { heading: 'YOUR ATTACK, IN NUMBERS', forecast: forecastAttack(duel, 'player', hover.lane) };
     const planned = app.previews.find((preview) => preview.action.kind === 'attack' && preview.action.lane === hover.lane && preview.forecast);
     if (planned) return { heading: 'RIVAL ATTACK, IN NUMBERS', forecast: planned.forecast };
-    return { heading: 'IF IT ATTACKS', forecast: forecastAttack(duel, 'rival', hover.lane) };
+    return { heading: 'IF IT ATTACKS', forecast: forecastAsSeen(duel, 'rival', hover.lane) };
   }
   if (app.ui.pinnedForecast) return app.ui.pinnedForecast;
   const planned = app.previews.find((preview) => preview.action.kind === 'attack' && preview.forecast);
@@ -164,10 +164,10 @@ export function drawDuelScreen(ctx, app) {
     for (let lane = 0; lane < 3; lane += 1) {
       const at = laneCentre(who, lane);
       const open = options.some((option) => option.who === who && option.lane === lane && option.kind !== 'veil');
-      drawLaneWell(ctx, at.x, at.y, CARD.w + 8, CARD.h + 8, LANE_X[lane] > DIAL.x, open);
+      drawLaneWell(ctx, at.x, at.y, CARD.w + 8, CARD.h + 8, LANE_X[lane] > MERIDIAN.x, open);
       const veilAt = veilCentre(who, lane);
       const veilOpen = options.some((option) => option.kind === 'veil' && option.lane === lane && who === 'player');
-      drawLaneWell(ctx, veilAt.x, veilAt.y, VEIL.w + 6, VEIL.h + 6, VEIL_X[lane] > DIAL.x, veilOpen);
+      drawLaneWell(ctx, veilAt.x, veilAt.y, VEIL.w + 6, VEIL.h + 6, VEIL_X[lane] > MERIDIAN.x, veilOpen);
     }
   }
   drawText(ctx, 'VEILS', VEIL_X[0], ROW_Y.rival + 30, { size: 13, weight: 900, align: 'center', colour: 'rgba(80,50,10,0.8)' });
@@ -175,8 +175,8 @@ export function drawDuelScreen(ctx, app) {
   drawSidePanels(ctx, app);
   drawDeckPile(ctx, DECK_AT.rival, duel.sides.rival.deck.length);
   drawDeckPile(ctx, DECK_AT.player, duel.sides.player.deck.length);
-  drawForecastStrip(ctx, SKY_STRIP, duel.skyIndex);
-  drawSkyDial(ctx, DIAL.x, DIAL.y, DIAL.r, app.feel.dial.angle(), duel.skyIndex, duel.round);
+  drawForecastStrip(ctx, SKY_STRIP, duel.skyIndex, duel.round);
+  drawSkyDial(ctx, DIAL.x, DIAL.y, DIAL.r, app.feel.dial.angle(), duel.skyIndex, 0);
   if (options.some((option) => option.who === null)) {
     ctx.save();
     ctx.strokeStyle = '#ffe27a';

@@ -5,7 +5,7 @@ import { KINS } from '../rules/kins-colour-and-shape.js';
 import { skyName } from '../rules/sky-dial-turns-every-round.js';
 import { startLunge } from '../feel/attack-lunge-with-trail.js';
 import { CUES } from '../sound/sound-cues.js';
-import { DIAL, VIGIL_AT, laneCentre, veilCentre } from '../view/table-layout.js';
+import { DIAL, MERIDIAN, VIGIL_AT, laneCentre, veilCentre } from '../view/table-layout.js';
 
 export function playDuelEvents(app, events) {
   const { sprites, sparks, words, dial, shake } = app.feel;
@@ -68,8 +68,8 @@ export function playDuelEvents(app, events) {
         break;
       }
       case 'trick': {
-        if (event.who === 'rival') sprites.reveal(event.uid, 1.3, { x: DIAL.x + 250, y: DIAL.y, scale: 1, rot: 0 });
-        words.float(DIAL.x, DIAL.y + DIAL.r + 70, CARDS[event.id].name.toUpperCase(), '#ffffff', 26);
+        if (event.who === 'rival') sprites.reveal(event.uid, 1.3, { x: MERIDIAN.x, y: MERIDIAN.y, scale: 1, rot: 0 });
+        words.float(MERIDIAN.x, MERIDIAN.y + 110, CARDS[event.id].name.toUpperCase(), '#ffffff', 26);
         break;
       }
       case 'fade': {

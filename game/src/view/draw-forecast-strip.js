@@ -3,52 +3,38 @@ import { forecastSky, isNight, skyName } from '../rules/sky-dial-turns-every-rou
 import { PALETTE } from './palette-brass-parchment-indigo.js';
 import { drawText, roundRect } from './heavy-type.js';
 
-function skyTile(ctx, step, x, y, w, h, now) {
+/** One upcoming sky as a short row: its sun or moon, then its name. */
+function skyRow(ctx, step, x, y, w, h) {
   const night = isNight(step);
-  roundRect(ctx, x, y, w, h, 8);
+  roundRect(ctx, x, y, w, h, 7);
   ctx.fillStyle = night ? '#1c2366' : '#ffe3a0';
   ctx.fill();
-  ctx.lineWidth = now ? 4 : 2;
-  ctx.strokeStyle = now ? '#ffffff' : PALETTE.brassDark;
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = PALETTE.brassDark;
   ctx.stroke();
-  const cx = x + w / 2;
-  const cy = y + h * 0.4;
-  const r = Math.min(w, h) * 0.2;
+  const cx = x + 16;
+  const cy = y + h / 2;
+  ctx.fillStyle = night ? PALETTE.moon : PALETTE.sun;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+  ctx.fill();
   if (night) {
-    ctx.fillStyle = PALETTE.moon;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
     ctx.fillStyle = '#1c2366';
     ctx.beginPath();
-    ctx.arc(cx + r * 0.45, cy - r * 0.25, r * 0.8, 0, Math.PI * 2);
-    ctx.fill();
-  } else {
-    ctx.fillStyle = PALETTE.sun;
-    ctx.beginPath();
-    for (let ray = 0; ray < 8; ray += 1) {
-      const angle = (ray / 8) * Math.PI * 2;
-      ctx.moveTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
-      ctx.lineTo(cx + Math.cos(angle) * r * 1.6, cy + Math.sin(angle) * r * 1.6);
-    }
-    ctx.strokeStyle = PALETTE.sun;
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.arc(cx + 4, cy - 3, 6.5, 0, Math.PI * 2);
     ctx.fill();
   }
-  drawText(ctx, skyName(step), cx, y + h - 9, { size: 13, weight: 900, align: 'center', colour: night ? '#ffffff' : '#3a2606' });
+  drawText(ctx, skyName(step), x + 30, cy + 1, { size: 18, weight: 900, baseline: 'middle', colour: night ? '#ffffff' : '#3a2606', maxWidth: w - 36 });
 }
 
-export function drawForecastStrip(ctx, box, skyIndex) {
+/** The round, then the next three skies as a column beside the dial (the dial itself shows now). */
+export function drawForecastStrip(ctx, box, skyIndex, round) {
   roundRect(ctx, box.x, box.y, box.w, box.h, 12);
   ctx.fillStyle = 'rgba(34, 24, 15, 0.82)';
   ctx.fill();
-  const tileW = (box.w - 24 - 18) / 4;
-  drawText(ctx, 'NOW', box.x + 12 + tileW / 2, box.y + 24, { size: 16, weight: 900, colour: PALETTE.brassLight, align: 'center' });
-  drawText(ctx, 'THE NEXT THREE SKIES ▸', box.x + 18 + tileW, box.y + 24, { size: 16, weight: 900, colour: '#ffffff' });
-  const tileH = box.h - 44;
-  const steps = [skyIndex, ...forecastSky(skyIndex, 3)];
-  steps.forEach((step, index) => skyTile(ctx, step, box.x + 12 + index * (tileW + 6), box.y + 34, tileW, tileH, index === 0));
+  const x = box.x + 10;
+  drawText(ctx, `ROUND ${round}`, x, box.y + 24, { size: 18, weight: 900, colour: PALETTE.brassLight });
+  drawText(ctx, 'THE NEXT', x, box.y + 48, { size: 18, weight: 900, colour: '#ffffff' });
+  drawText(ctx, 'THREE SKIES', x, box.y + 68, { size: 18, weight: 900, colour: '#ffffff' });
+  forecastSky(skyIndex, 3).forEach((step, index) => skyRow(ctx, step, x, box.y + 78 + index * 35, box.w - 20, 31));
 }

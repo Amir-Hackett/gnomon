@@ -1,5 +1,5 @@
-// Where everything sits on the 1280 x 800 table. Rival above, player below, the sky dial between
-// them on the line where the day half meets the night half.
+// Where everything sits on the 1280 x 800 table. Rival above, player below, day and night meeting
+// on the meridian; the sky dial sits in the left column so attacks run down clear lanes.
 
 export const CARD = { w: 116, h: 158 };
 export const SMALL = { w: 48, h: 66 };
@@ -10,12 +10,13 @@ export const ROW_Y = { rival: 213, player: 557 };
 export const VEIL_Y = { rival: 213, player: 557 };
 export const VEIL_X = LANE_X.map((x) => x - 98);
 
-export const DIAL = { x: 640, y: 385, r: 82 };
+export const DIAL = { x: 110, y: 395, r: 74 };
+export const MERIDIAN = { x: 640, y: 385 };
 export const HEADER_H = 64;
 
 export const VIGIL_AT = { rival: { x: 104, y: 210 }, player: { x: 104, y: 560 } };
 export const HOURS_AT = { rival: { x: 182, y: 252 }, player: { x: 182, y: 602 } };
-export const SKY_STRIP = { x: 26, y: 322, w: 270, h: 128 };
+export const SKY_STRIP = { x: 206, y: 304, w: 142, h: 184 };
 export const FORECAST_PANEL = { x: 968, y: 300, w: 296, h: 174 };
 export const END_TURN = { x: 1040, y: 520, w: 210, h: 64 };
 export const DECK_AT = { player: { x: 1200, y: 706 }, rival: { x: 1214, y: 112 } };

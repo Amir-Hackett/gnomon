@@ -1,7 +1,7 @@
 // The sky dial: brass ring, four steps, sunlit left and night right, a gnomon hand at an eased angle.
 import { SKY_STEPS } from '../rules/sky-dial-turns-every-round.js';
 import { PALETTE } from './palette-brass-parchment-indigo.js';
-import { drawText } from './heavy-type.js';
+import { drawText, measure } from './heavy-type.js';
 
 /** Each step's angle on the dial: dawn lower left, noon upper left, dusk upper right, midnight lower right. */
 export function stepAngle(step) {
@@ -68,22 +68,6 @@ export function drawSkyDial(ctx, x, y, r, handAngle, skyIndex, round) {
     ctx.lineTo(x + Math.cos(edge) * r, y + Math.sin(edge) * r);
   }
   ctx.stroke();
-  for (let step = 0; step < 4; step += 1) {
-    const angle = stepAngle(step);
-    const lx = x + Math.cos(angle) * (r * 0.68);
-    const ly = y + Math.sin(angle) * (r * 0.68);
-    const lit = step === skyIndex;
-    const night = step >= 2;
-    drawText(ctx, SKY_STEPS[step], lx, ly, {
-      size: lit ? 15 : 12,
-      weight: 900,
-      align: 'center',
-      baseline: 'middle',
-      colour: lit ? '#ffffff' : night ? '#c9d6ff' : '#6e4f17',
-      outline: lit ? '#1b130b' : null,
-      outlineWidth: 4,
-    });
-  }
 
   // the gnomon hand
   ctx.strokeStyle = PALETTE.ink;
@@ -106,6 +90,32 @@ export function drawSkyDial(ctx, x, y, r, handAngle, skyIndex, round) {
   ctx.arc(x, y, 12, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
+
+  // the step names go on top of the hand, the current one on a dark plate, so all four always read
+  for (let step = 0; step < 4; step += 1) {
+    const angle = stepAngle(step);
+    const lx = x + Math.cos(angle) * (r * 0.6);
+    const ly = y + Math.sin(angle) * (r * 0.6);
+    const lit = step === skyIndex;
+    const night = step >= 2;
+    const size = lit ? 16 : 13;
+    if (lit) {
+      const width = measure(ctx, SKY_STEPS[step], size, 900) + 10;
+      ctx.fillStyle = 'rgba(20, 12, 4, 0.88)';
+      ctx.beginPath();
+      ctx.roundRect(lx - width / 2, ly - 11, width, 22, 6);
+      ctx.fill();
+    }
+    drawText(ctx, SKY_STEPS[step], lx, ly + 1, {
+      size,
+      weight: 900,
+      align: 'center',
+      baseline: 'middle',
+      colour: lit ? '#ffffff' : night ? '#c9d6ff' : '#6e4f17',
+      outline: lit ? null : night ? '#141a52' : '#fff0c0',
+      outlineWidth: 3,
+    });
+  }
 
   // round counter on the ring
   if (round) drawText(ctx, `ROUND ${round}`, x, y + r + 34, { size: 18, weight: 900, align: 'center', colour: '#fff', outline: '#1b130b', outlineWidth: 5 });
