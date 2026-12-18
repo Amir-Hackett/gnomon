@@ -19,7 +19,7 @@ export function draftCardCentre(index) {
 export function drawDraftScreen(ctx, app) {
   const journey = app.journey;
   drawTableSplit(ctx, 0.5, app.time);
-  drawHookBanner(ctx, 1280);
+  drawHookBanner(ctx, 1280, journey);
   const fallen = rivalAt(journey.rung);
   const next = rivalAt(journey.rung + 1);
   drawText(ctx, `${fallen.name.toUpperCase()} FALLS`, 640, 112, { size: 44, weight: 900, align: 'center', colour: '#ffffff', outline: '#22180f', outlineWidth: 8 });

@@ -30,7 +30,7 @@ export function drawVigil(ctx, x, y, value, startValue, flash, label) {
 }
 
 export function drawHours(ctx, x, y, hours, maxHours) {
-  drawText(ctx, 'HOURS', x, y - 14, { size: 15, weight: 900, colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
+  drawText(ctx, `HOURS ${hours}/${maxHours}`, x, y - 14, { size: 17, weight: 900, colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
   for (let gem = 0; gem < Math.max(maxHours, 1); gem += 1) {
     const gx = x + 8 + (gem % 4) * 19;
     const gy = y + 6 + Math.floor(gem / 4) * 20;
@@ -46,5 +46,4 @@ export function drawHours(ctx, x, y, hours, maxHours) {
     ctx.strokeStyle = '#1b130b';
     ctx.stroke();
   }
-  drawText(ctx, `${hours}/${maxHours}`, x + 86, y + 12, { size: 20, weight: 900, colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
 }

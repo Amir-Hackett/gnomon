@@ -65,6 +65,29 @@ export function drawTableSplit(ctx, nightAmount, time) {
   // the meridian: a brass line where day meets night
   ctx.fillStyle = PALETTE.brass;
   ctx.fillRect(mid - 2, 0, 4, STAGE.height);
+  drawTableLight(ctx, nightAmount);
+}
+
+/**
+ * Light across the table: a warm pool falling from the upper left over the day half, a cool moon
+ * glow at the upper right of the night half, and a soft vignette that sinks the edges.
+ */
+export function drawTableLight(ctx, nightAmount) {
+  const sunPool = ctx.createRadialGradient(330, 300, 30, 330, 300, 620);
+  sunPool.addColorStop(0, `rgba(255, 236, 180, ${0.34 - 0.18 * nightAmount})`);
+  sunPool.addColorStop(1, 'rgba(255, 210, 120, 0)');
+  ctx.fillStyle = sunPool;
+  ctx.fillRect(0, 0, STAGE.width, STAGE.height);
+  const moonGlow = ctx.createRadialGradient(1060, 150, 10, 1060, 150, 520);
+  moonGlow.addColorStop(0, `rgba(150, 190, 255, ${0.14 + 0.18 * nightAmount})`);
+  moonGlow.addColorStop(1, 'rgba(120, 160, 255, 0)');
+  ctx.fillStyle = moonGlow;
+  ctx.fillRect(DIAL.x, 0, STAGE.width - DIAL.x, STAGE.height);
+  const vignette = ctx.createRadialGradient(640, 420, 360, 640, 420, 900);
+  vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+  vignette.addColorStop(1, 'rgba(10, 4, 0, 0.42)');
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, STAGE.width, STAGE.height);
 }
 
 /** Faint lane wells under each creature slot, so empty lanes still read as places. */

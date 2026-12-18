@@ -24,7 +24,7 @@ export function drawResultsScreen(ctx, app) {
   const won = app.journey.status === 'won';
   const t = app.resultTime;
   drawDuelScreen(ctx, app);
-  ctx.fillStyle = won ? 'rgba(30, 18, 4, 0.45)' : 'rgba(8, 4, 18, 0.55)';
+  ctx.fillStyle = won ? 'rgba(30, 18, 4, 0.45)' : 'rgba(40, 4, 10, 0.32)';
   ctx.fillRect(0, 44, 1280, 756);
   if (won) drawWinFlourish(ctx, 640, 250, t);
   else drawLossDrain(ctx, 640, 250, t);

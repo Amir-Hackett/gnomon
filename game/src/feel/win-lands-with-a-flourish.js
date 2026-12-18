@@ -73,8 +73,8 @@ export function drawWinFlourish(ctx, cx, cy, t) {
 export function drawLossDrain(ctx, cx, cy, t) {
   ctx.save();
   const shade = ctx.createRadialGradient(cx, cy, 60, cx, cy, 700);
-  shade.addColorStop(0, `rgba(40, 0, 10, ${Math.min(0.35, t * 0.4)})`);
-  shade.addColorStop(1, `rgba(0, 0, 0, ${Math.min(0.6, t * 0.6)})`);
+  shade.addColorStop(0, `rgba(40, 0, 10, ${Math.min(0.15, t * 0.2)})`);
+  shade.addColorStop(1, `rgba(0, 0, 0, ${Math.min(0.4, t * 0.4)})`);
   ctx.fillStyle = shade;
   ctx.fillRect(0, 0, 1280, 800);
   ctx.restore();

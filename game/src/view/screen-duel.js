@@ -7,7 +7,8 @@ import { isNight } from '../rules/sky-dial-turns-every-round.js';
 import { drawTrail } from '../feel/attack-lunge-with-trail.js';
 import { drawRivalPortrait, drawPlayerAstrolabe } from '../art/rival-portraits.js';
 import { STAGE } from './stage-scales-to-window.js';
-import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, HOURS_AT, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
+import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, HOURS_AT, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
+import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTableSplit } from './draw-table-split-by-day-and-night.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawForecastStrip } from './draw-forecast-strip.js';
@@ -60,21 +61,43 @@ function drawSprite(ctx, app, sprite) {
   ctx.restore();
 
   if (target.zone === 'lane' && sprite.flip >= 0.5 && !sprite.lunge) {
-    if (target.look?.bond) {
-      ctx.save();
-      ctx.fillStyle = '#5fe08f';
-      ctx.strokeStyle = '#0d3a1c';
-      ctx.lineWidth = 3;
-      roundRect(ctx, at.x + w / 2 - 50, at.y - h / 2 - 14, 62, 26, 8);
-      ctx.fill();
-      ctx.stroke();
-      ctx.restore();
-      drawText(ctx, '+2 BOND', at.x + w / 2 - 19, at.y - h / 2 + 5, { size: 13, weight: 900, align: 'center', colour: '#0d3a1c' });
-    }
     if (target.look?.drowsy && target.who === 'player') drawText(ctx, 'Zz', at.x - w / 2 + 14, at.y - h / 2 + 50, { size: 20, weight: 900, colour: '#7fd0ff', outline: '#06213d', outlineWidth: 4 });
   }
   if (target.zone === 'veil' && target.own && sprite.flip < 0.5) {
     drawText(ctx, CARDS[target.id].name.toUpperCase(), at.x, at.y + (target.who === 'player' ? 56 : -50), { size: 12, weight: 900, align: 'center', colour: '#ffffff', outline: '#1b130b', outlineWidth: 4, maxWidth: 110 });
+  }
+}
+
+/** Cards that combine: a green chain links two creatures of one kin in neighbouring lanes, "+2 BOND" on it. */
+function drawBondChains(ctx, duel) {
+  for (const who of ['rival', 'player']) {
+    const lanes = duel.sides[who].lanes;
+    for (let lane = 0; lane < lanes.length - 1; lane += 1) {
+      if (!lanes[lane] || !lanes[lane + 1] || CARDS[lanes[lane].id].kin !== CARDS[lanes[lane + 1].id].kin) continue;
+      const x0 = LANE_X[lane] + CARD.w / 2 - 6;
+      const x1 = LANE_X[lane + 1] - CARD.w / 2 + 6;
+      const y = ROW_Y[who] - 18;
+      ctx.save();
+      ctx.strokeStyle = '#0d3a1c';
+      ctx.lineWidth = 9;
+      ctx.beginPath();
+      ctx.moveTo(x0, y);
+      ctx.lineTo(x1, y);
+      ctx.stroke();
+      ctx.strokeStyle = '#5fe08f';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([10, 5]);
+      ctx.stroke();
+      ctx.restore();
+      const mid = (x0 + x1) / 2;
+      roundRect(ctx, mid - 38, y - 15, 76, 30, 8);
+      ctx.fillStyle = '#5fe08f';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#0d3a1c';
+      ctx.stroke();
+      drawText(ctx, '+2 BOND', mid, y + 1, { size: 16, weight: 900, align: 'center', baseline: 'middle', colour: '#0d3a1c' });
+    }
   }
 }
 
@@ -95,7 +118,7 @@ export function chooseForecast(app) {
 }
 
 function drawIntentList(ctx, app) {
-  const box = { x: 968, y: 140, w: 296, h: 150 };
+  const box = INTENT_LIST;
   roundRect(ctx, box.x, box.y, box.w, box.h, 12);
   ctx.fillStyle = 'rgba(60, 8, 4, 0.82)';
   ctx.fill();
@@ -111,14 +134,13 @@ function drawIntentList(ctx, app) {
     else if (action.kind === 'attack') lines.push(gone ? `LANE ${action.lane + 1}: STOPPED` : `STRIKES LANE ${action.lane + 1}${forecast ? ` FOR ${forecast.attack.total}` : ''}`);
   }
   if (!lines.length) lines.push(app.duel.turn === 'player' ? 'WAITS AND WATCHES' : 'ACTING...');
-  lines.slice(0, 5).forEach((line, index) => drawText(ctx, line, box.x + 12, box.y + 52 + index * 23, { size: 18, weight: 900, colour: '#ffffff', maxWidth: box.w - 22 }));
+  lines.slice(0, 4).forEach((line, index) => drawText(ctx, line, box.x + 12, box.y + 52 + index * 23, { size: 18, weight: 900, colour: '#ffffff', maxWidth: box.w - 22 }));
 }
 
 function drawSidePanels(ctx, app) {
   const duel = app.duel;
   const { player, rival } = duel.sides;
-  drawRivalPortrait(ctx, duel.rival, 46, 92, 34);
-  drawText(ctx, duel.rival.title, 90, 78, { size: 14, weight: 900, colour: '#7a130b' });
+  drawRivalPortrait(ctx, duel.rival, 46, 106, 34);
   drawText(ctx, duel.rival.name.toUpperCase(), 90, 100, { size: 18, weight: 900, colour: '#22180f', maxWidth: 200 });
   drawText(ctx, duel.rival.teaches, 90, 120, { size: 13, weight: 800, colour: '#5a3d10', maxWidth: 210 });
   drawVigil(ctx, VIGIL_AT.rival.x, VIGIL_AT.rival.y, rival.vigil, rival.startVigil, app.flash.rival, 'RIVAL VIGIL');
@@ -167,7 +189,9 @@ export function drawDuelScreen(ctx, app) {
 
   drawPlannedMoves(ctx, duel.turn === 'player' ? app.previews : [], app.time);
   for (const sprite of app.feel.sprites.ordered()) drawSprite(ctx, app, sprite);
+  drawBondChains(ctx, duel);
   if (duel.turn === 'player' && duel.winner === null) drawIntentArrows(ctx, app.previews, app.time);
+  if (duel.winner === null) drawPieceLabels(ctx, app);
 
   drawIntentList(ctx, app);
   const shown = chooseForecast(app);
@@ -182,19 +206,14 @@ export function drawDuelScreen(ctx, app) {
   }
   if (hint) drawText(ctx, hint, END_TURN.x + END_TURN.w / 2, END_TURN.y + END_TURN.h + 24, { size: 18, weight: 900, align: 'center', colour: '#ffffff', outline: '#1b130b', outlineWidth: 4 });
 
-  drawText(ctx, app.sound.isMuted() ? 'SOUND OFF' : 'SOUND ON', MUTE_AT.x - 24, MUTE_AT.y + 5, { size: 12, weight: 900, align: 'right', colour: '#c9b58a' });
+  drawText(ctx, app.sound.isMuted() ? 'M: SOUND OFF' : 'M: SOUND ON', MUTE_AT.x - 16, MUTE_AT.y + 5, { size: 13, weight: 900, align: 'right', colour: '#c9d6ff' });
   ctx.fillStyle = app.sound.isMuted() ? '#5d5546' : '#f0cf7a';
   ctx.beginPath();
-  ctx.arc(MUTE_AT.x, MUTE_AT.y, 12, 0, Math.PI * 2);
+  ctx.arc(MUTE_AT.x, MUTE_AT.y, 9, 0, Math.PI * 2);
   ctx.fill();
 
   app.feel.sparks.draw(ctx);
   app.feel.words.draw(ctx);
   ctx.restore();
-  drawHookBanner(ctx, STAGE.width);
-  if (night) {
-    // the night half's hint of moonlight on the hook strip
-    ctx.fillStyle = 'rgba(127, 208, 255, 0.12)';
-    ctx.fillRect(DIAL.x, 0, STAGE.width - DIAL.x, 44);
-  }
+  drawHookBanner(ctx, STAGE.width, app.journey);
 }

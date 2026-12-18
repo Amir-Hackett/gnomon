@@ -10,9 +10,9 @@ import { drawText, measure, roundRect } from './heavy-type.js';
 function arrowPath(lane) {
   const x = LANE_X[lane];
   const top = ROW_Y.rival + CARD.h / 2 - 6;
-  const bottom = ROW_Y.player - CARD.h / 2 - 4;
-  if (lane === 1) return { x0: x + 24, y0: top, c1x: DIAL.x + DIAL.r + 70, c1y: top + 40, c2x: DIAL.x + DIAL.r + 70, c2y: bottom - 40, x1: x + 24, y1: bottom, tagX: DIAL.x + DIAL.r + 62, tagY: DIAL.y };
-  return { x0: x, y0: top, c1x: x, c1y: top + 60, c2x: x, c2y: bottom - 60, x1: x, y1: bottom, tagX: x, tagY: DIAL.y };
+  const bottom = ROW_Y.player - CARD.h / 2 - 26;
+  if (lane === 1) return { x0: x + 24, y0: top, c1x: DIAL.x + DIAL.r + 70, c1y: top + 40, c2x: DIAL.x + DIAL.r + 70, c2y: bottom - 40, x1: x + 24, y1: bottom, tagX: DIAL.x + DIAL.r + 52, tagY: DIAL.y - 34 };
+  return { x0: x, y0: top, c1x: x, c1y: top + 60, c2x: x, c2y: bottom - 60, x1: x, y1: bottom, tagX: x, tagY: DIAL.y + (lane === 2 ? 26 : 0) };
 }
 
 function tag(ctx, text, x, y, colour) {

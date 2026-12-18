@@ -3,7 +3,7 @@
 
 export const SCENES = {
   title: { seed: 7, replay: '' },
-  cover: { seed: 7, replay: 'T,B,E,B,E,B,E,B,E', hover: '640,557' },
+  cover: { seed: 42, replay: 'T,R,G,D0,R,G,D0,B,E,B,E,v0.0' },
   win: { seed: 45, replay: 'T,R,G,D0,R,G,D0,R,G,D0,R,G', freeze: 1600 },
   loss: { seed: 9, replay: 'T,R,G,D0,R,G,D0,R,G,D0,R,G', freeze: 1800 },
 };
