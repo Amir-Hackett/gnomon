@@ -20,7 +20,7 @@ export function createStrikes() {
     const dy = to.y - from.y;
     const length = Math.hypot(dx, dy) || 1;
     const side = dx >= 0 ? 1 : -1;
-    const bow = Math.max(70, length * 0.35);
+    const bow = Math.max(100, length * 0.4);
     const bend = { x: (from.x + to.x) / 2 + (-dy / length) * bow * side, y: (from.y + to.y) / 2 + (dx / length) * bow * side };
     strike = { from, to, bend, colour, label, labelColour, age: 0 };
   }
