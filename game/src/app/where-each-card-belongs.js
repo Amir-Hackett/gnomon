@@ -3,7 +3,8 @@ import { CARDS } from '../rules/card-catalogue.js';
 import { faceValues, hasBond } from '../rules/cards-that-combine.js';
 import { canAttack } from '../rules/resolve-an-attack.js';
 import { isNight } from '../rules/sky-dial-turns-every-round.js';
-import { CARD, SMALL, VEIL, handSlot, laneCentre, rivalHandSlot, veilCentre } from '../view/table-layout.js';
+import { CARD, HAND, SMALL, VEIL, laneCentre, veilCentre } from '../view/table-layout.js';
+import { handSlot, rivalHandSlot } from '../view/draw-hand-fan.js';
 
 export function cardTargets(app) {
   const duel = app.duel;
@@ -14,12 +15,13 @@ export function cardTargets(app) {
   player.hand.forEach((card, index) => {
     const hovered = app.ui.hoverUid === card.uid;
     const lifted = hovered || app.ui.selected === index;
-    const slot = handSlot(index, player.hand.length, lifted);
     const affordable = CARDS[card.id].cost <= player.hours;
+    const playable = affordable && duel.turn === 'player';
+    const slot = handSlot(index, player.hand.length, lifted ? 2 : playable ? 1 : 0);
     targets.set(card.uid, {
-      zone: 'hand', id: card.id, x: slot.x, y: slot.y, rot: lifted ? 0 : slot.rot, scale: lifted ? 1.12 : 1, face: 1,
-      z: lifted ? 300 : 200 + index, w: CARD.w, h: CARD.h,
-      look: { night, glow: app.ui.selected === index ? '#ffe27a' : null, dim: duel.turn === 'player' && !affordable },
+      zone: 'hand', id: card.id, x: slot.x, y: slot.y, rot: slot.rot, scale: lifted ? 1.08 : 1, face: 1,
+      z: lifted ? 300 : 200 + index, w: HAND.w, h: HAND.h,
+      look: { night, glow: app.ui.selected === index ? '#ffe27a' : playable ? 'rgba(255, 226, 122, 0.55)' : null, dim: duel.turn === 'player' && !affordable },
     });
   });
 

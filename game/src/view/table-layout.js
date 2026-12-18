@@ -32,21 +32,3 @@ export function laneCentre(who, lane) {
 export function veilCentre(who, lane) {
   return { x: VEIL_X[lane], y: VEIL_Y[who] + (who === 'rival' ? -34 : 34) };
 }
-
-/** The player's hand, fanned on a shallow arc along the bottom edge. */
-export function handSlot(index, count, lifted) {
-  const spacing = Math.min(104, 640 / Math.max(1, count));
-  const offset = index - (count - 1) / 2;
-  return {
-    x: 640 + offset * spacing,
-    y: 712 + Math.abs(offset) * Math.abs(offset) * 3 - (lifted ? 46 : 0),
-    rot: offset * 0.045,
-  };
-}
-
-/** The rival's hand: small card backs along the top edge. */
-export function rivalHandSlot(index, count) {
-  const spacing = Math.min(38, 260 / Math.max(1, count));
-  const offset = index - (count - 1) / 2;
-  return { x: 640 + offset * spacing, y: 98 - Math.abs(offset) * 1.5, rot: -offset * 0.04 };
-}

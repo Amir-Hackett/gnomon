@@ -10,6 +10,7 @@ import { STAGE } from './stage-scales-to-window.js';
 import { CARD, DECK_AT, DIAL, END_TURN, FORECAST_PANEL, INTENT_LIST, LANE_X, MUTE_AT, ROW_Y, SKY_STRIP, VEIL, VEIL_X, VIGIL_AT, laneCentre, veilCentre } from './table-layout.js';
 import { drawPieceLabels } from './draw-labels-on-the-pieces.js';
 import { drawLaneWell, drawTable } from './draw-table.js';
+import { drawRivalHandCount } from './draw-hand-fan.js';
 import { drawSkyDial } from './draw-sky-dial.js';
 import { drawForecastStrip } from './draw-forecast-strip.js';
 import { drawHookBanner } from './draw-hook-banner.js';
@@ -186,6 +187,7 @@ export function drawDuelScreen(ctx, app) {
 
   drawPlannedMoves(ctx, duel.turn === 'player' ? app.previews : [], app.time);
   for (const sprite of app.feel.sprites.ordered()) drawSprite(ctx, app, sprite);
+  drawRivalHandCount(ctx, duel.sides.rival.hand.length);
   drawBondChains(ctx, duel);
   if (duel.turn === 'player' && duel.winner === null) drawIntentArrows(ctx, app.previews, app.time);
   if (duel.winner === null) drawPieceLabels(ctx, app);

@@ -5,7 +5,7 @@ import { wakeCreature, wakeLanes } from '../rules/wake-a-creature.js';
 import { setVeil, veilSlots } from '../rules/veil-a-card-face-down.js';
 import { castTrick, trickTargets } from '../rules/tricks-change-sun-and-moon.js';
 import { attack, canAttack } from '../rules/resolve-an-attack.js';
-import { CARD, DIAL, END_TURN, MUTE_AT, VEIL, laneCentre, veilCentre } from '../view/table-layout.js';
+import { CARD, DIAL, END_TURN, HAND, MUTE_AT, VEIL, laneCentre, veilCentre } from '../view/table-layout.js';
 import { inside } from '../view/draw-buttons.js';
 import { startRivalTurn } from './rival-turn-pacing.js';
 
@@ -21,7 +21,7 @@ export function pointerTargetAt(app, point) {
   const order = hand.map((card, index) => index).sort((a, b) => (hand[b].uid === app.ui.hoverUid) - (hand[a].uid === app.ui.hoverUid) || b - a);
   for (const index of order) {
     const sprite = app.feel.sprites.get(hand[index].uid);
-    if (sprite && within(point, sprite, CARD.w * sprite.scale, CARD.h * sprite.scale + 10)) return { kind: 'hand', index, uid: hand[index].uid };
+    if (sprite && within(point, sprite, HAND.w * sprite.scale, HAND.h * sprite.scale + 10)) return { kind: 'hand', index, uid: hand[index].uid };
   }
   for (const who of ['player', 'rival']) {
     for (let lane = 0; lane < 3; lane += 1) {
